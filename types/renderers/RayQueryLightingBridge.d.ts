@@ -1,0 +1,61 @@
+export class RayQueryLightingBridge {
+    constructor(deviceOrRenderer: any, rayQuery: any, options?: {});
+    device: any;
+    rayQuery: any;
+    maxMaterials: any;
+    maxLights: number;
+    normalBias: any;
+    reflectionIntensity: any;
+    giIntensity: any;
+    environment: any;
+    environmentIntensity: any;
+    checkerboard: boolean;
+    materialCount: number;
+    lightCount: number;
+    width: number;
+    height: number;
+    frame: number;
+    pipeline: any;
+    _disposed: boolean;
+    uniformBuffer: any;
+    materialBuffer: any;
+    lightBuffer: any;
+    fallbackQuality: any;
+    stats: {
+        frames: number;
+        pixels: number;
+        rays: number;
+        triangles: number;
+        materials: number;
+        lights: number;
+        checkerboard: boolean;
+        resets: number;
+    };
+    uploadMaterials(materials?: any[]): this;
+    uploadLights(lights?: any[]): this;
+    resize(width: any, height: any): this;
+    reflectionTexture: any;
+    giTexture: any;
+    reflectionView: any;
+    giView: any;
+    ensurePipeline(): void;
+    encode(encoder: any, inputs: any, camera: any, options?: {}): this;
+    execute(inputs: any, camera: any, options: any): this;
+    reset(): this;
+    report(): {
+        width: number;
+        height: number;
+        stats: {
+            frames: number;
+            pixels: number;
+            rays: number;
+            triangles: number;
+            materials: number;
+            lights: number;
+            checkerboard: boolean;
+            resets: number;
+        };
+    };
+    dispose(): this;
+}
+export const rayQueryLightingWGSL: "\nstruct Uniforms { inverseViewProjection: mat4x4<f32>, camera: vec4<f32>, dimensions: vec4<u32>, counts: vec4<u32>, parameters: vec4<f32>, environment: vec4<f32> };\nstruct Material { baseMetallic: vec4<f32>, emissiveRoughness: vec4<f32> };\nstruct Light { positionType: vec4<f32>, colorIntensity: vec4<f32> };\n@group(0) @binding(0) var<uniform> uniforms: Uniforms;\nstruct rqhit {\n    t: f32,\n    u: f32,\n    v: f32,\n    tri: u32,\n    nx: f32,\n    ny: f32,\n    nz: f32,\n};\n@group(0) @binding(1) var<storage, read> nodes: array<f32>;\n@group(0) @binding(2) var<storage, read> trilist: array<u32>;\n@group(0) @binding(3) var<storage, read> tridata: array<f32>;\nfn rqtrace(o: vec3<f32>, d: vec3<f32>) -> rqhit {\n    var inv = vec3<f32>(select(3.0e30, 1.0 / d.x, abs(d.x) > 1.0e-12), select(3.0e30, 1.0 / d.y, abs(d.y) > 1.0e-12), select(3.0e30, 1.0 / d.z, abs(d.z) > 1.0e-12));\n    var bestt = 3.0e38;\n    var besttri = 4294967295u;\n    var bestu = 0.0;\n    var bestv = 0.0;\n    var stack = array<i32, 64>();\n    stack[0] = 0;\n    var sp = 1;\n    while (sp > 0) {\n        sp = sp - 1;\n        var ni = u32(stack[sp]);\n        var t1 = (vec3<f32>(nodes[ni * 8u], nodes[ni * 8u + 1u], nodes[ni * 8u + 2u]) - o) * inv;\n        var t2 = (vec3<f32>(nodes[ni * 8u + 3u], nodes[ni * 8u + 4u], nodes[ni * 8u + 5u]) - o) * inv;\n        var tmin = min(t1, t2);\n        var tmax = max(t1, t2);\n        var enter = max(max(tmin.x, tmin.y), tmin.z);\n        var exitv = min(min(tmax.x, tmax.y), tmax.z);\n        if (enter > exitv || exitv < 0.0 || enter > bestt) {\n            continue;\n        }\n        var count = u32(nodes[ni * 8u + 7u]);\n        if (count > 0u) {\n            var first = u32(nodes[ni * 8u + 6u]);\n            for (var ti = 0u; ti < count; ti = ti + 1u) {\n                var gtri = trilist[first + ti];\n                var b = gtri * 12u;\n                var v0 = vec3<f32>(tridata[b], tridata[b + 1u], tridata[b + 2u]);\n                var v1 = vec3<f32>(tridata[b + 3u], tridata[b + 4u], tridata[b + 5u]);\n                var v2 = vec3<f32>(tridata[b + 6u], tridata[b + 7u], tridata[b + 8u]);\n                var e1 = v1 - v0;\n                var e2 = v2 - v0;\n                var pv = cross(d, e2);\n                var det = dot(e1, pv);\n                if (det > -1.0e-9 && det < 1.0e-9) {\n                    continue;\n                }\n                var invdet = 1.0 / det;\n                var tv = o - v0;\n                var uu = dot(tv, pv) * invdet;\n                if (uu < -1.0e-6 || uu > 1.000001) {\n                    continue;\n                }\n                var qv = cross(tv, e1);\n                var vv = dot(d, qv) * invdet;\n                if (vv < -1.0e-6 || uu + vv > 1.000001) {\n                    continue;\n                }\n                var t = dot(e2, qv) * invdet;\n                if (t > 1.0e-4 && t < bestt) {\n                    bestt = t;\n                    besttri = gtri;\n                    bestu = uu;\n                    bestv = vv;\n                }\n            }\n        } else {\n            var left = u32(nodes[ni * 8u + 6u]);\n            if (sp < 62) {\n                stack[sp] = i32(left + 1u);\n                sp = sp + 1;\n                stack[sp] = i32(left);\n                sp = sp + 1;\n            }\n        }\n    }\n    var result = rqhit(3.0e38, 0.0, 0.0, 4294967295u, 0.0, 0.0, 0.0);\n    if (besttri != 4294967295u) {\n        var bb = besttri * 12u;\n        var e1w = vec3<f32>(tridata[bb + 3u], tridata[bb + 4u], tridata[bb + 5u]) - vec3<f32>(tridata[bb], tridata[bb + 1u], tridata[bb + 2u]);\n        var e2w = vec3<f32>(tridata[bb + 6u], tridata[bb + 7u], tridata[bb + 8u]) - vec3<f32>(tridata[bb], tridata[bb + 1u], tridata[bb + 2u]);\n        var nrm = normalize(cross(e1w, e2w));\n        result = rqhit(bestt, bestu, bestv, besttri, nrm.x, nrm.y, nrm.z);\n    }\n    return result;\n}\n@group(0) @binding(4) var depthTexture: texture_depth_2d;\n@group(0) @binding(5) var normalRoughness: texture_2d<f32>;\n@group(0) @binding(6) var qualityMap: texture_2d<f32>;\n@group(0) @binding(7) var<storage, read> materials: array<Material>;\n@group(0) @binding(8) var<storage, read> lights: array<Light>;\n@group(0) @binding(9) var reflectionOutput: texture_storage_2d<rgba16float, write>;\n@group(0) @binding(10) var giOutput: texture_storage_2d<rgba16float, write>;\nfn hash(value: u32) -> u32 { var x=value; x^=x>>16u; x*=2246822519u; x^=x>>13u; x*=3266489917u; return x^(x>>16u); }\nfn random(seed: ptr<function,u32>) -> f32 { (*seed)=hash(*seed); return f32((*seed)&16777215u)/16777216.0; }\nfn worldPosition(pixel: vec2<u32>, depth: f32) -> vec3<f32> { let uv=(vec2<f32>(pixel)+0.5)/vec2<f32>(uniforms.dimensions.xy); let clip=vec4<f32>(uv.x*2.0-1.0,1.0-uv.y*2.0,depth,1.0); let world=uniforms.inverseViewProjection*clip; return world.xyz/max(world.w,0.000001); }\nfn hemisphere(normal: vec3<f32>, seed: ptr<function,u32>) -> vec3<f32> { let u=random(seed); let v=random(seed); let phi=6.28318530718*u; let r=sqrt(v); let local=vec3<f32>(cos(phi)*r,sin(phi)*r,sqrt(max(0.0,1.0-v))); let helper=select(vec3<f32>(0.0,0.0,1.0),vec3<f32>(1.0,0.0,0.0),abs(normal.z)>0.999); let tangent=normalize(cross(helper,normal)); return normalize(tangent*local.x+cross(normal,tangent)*local.y+normal*local.z); }\nfn shade(hit: rqhit, origin: vec3<f32>, direction: vec3<f32>) -> vec3<f32> { if(hit.tri==4294967295u||hit.t>uniforms.parameters.x){return uniforms.environment.rgb*uniforms.environment.w;} let base=hit.tri*12u; let materialIndex=min(u32(max(tridata[base+9u],0.0)),max(1u,uniforms.counts.x)-1u); let material=materials[materialIndex]; let point=origin+direction*hit.t; var normal=vec3<f32>(hit.nx,hit.ny,hit.nz); if(dot(normal,direction)>0.0){normal=-normal;} var result=material.emissiveRoughness.rgb+material.baseMetallic.rgb*uniforms.environment.rgb*0.03; for(var index=0u;index<16u;index++){if(index>=uniforms.counts.y){break;}let light=lights[index];var lightDirection=light.positionType.xyz-point;var attenuation=1.0;if(light.positionType.w<0.5){lightDirection=-normalize(light.positionType.xyz);}else{let distanceSquared=max(dot(lightDirection,lightDirection),0.01);lightDirection=normalize(lightDirection);attenuation=1.0/distanceSquared;}result+=material.baseMetallic.rgb*light.colorIntensity.rgb*light.colorIntensity.w*attenuation*max(dot(normal,lightDirection),0.0)/3.14159265359;}return result; }\n@compute @workgroup_size(8,8)\nfn main(@builtin(global_invocation_id) invocation: vec3<u32>) { if(invocation.x>=uniforms.dimensions.x||invocation.y>=uniforms.dimensions.y){return;}let pixel=invocation.xy;let ipixel=vec2<i32>(pixel);let depth=textureLoad(depthTexture,ipixel,0);if(depth>=0.999999||uniforms.counts.z==0u){textureStore(reflectionOutput,ipixel,vec4<f32>(0.0));textureStore(giOutput,ipixel,vec4<f32>(0.0));return;}let uv=(vec2<f32>(pixel)+0.5)/vec2<f32>(uniforms.dimensions.xy);let qualitySize=textureDimensions(qualityMap);let qp=clamp(vec2<i32>(uv*vec2<f32>(qualitySize)),vec2<i32>(0),vec2<i32>(qualitySize)-vec2<i32>(1));let quality=textureLoad(qualityMap,qp,0).r;if(uniforms.counts.w!=0u&&quality<0.5&&((pixel.x+pixel.y+uniforms.dimensions.z)&1u)!=0u){textureStore(reflectionOutput,ipixel,vec4<f32>(0.0));textureStore(giOutput,ipixel,vec4<f32>(0.0));return;}let material=textureLoad(normalRoughness,ipixel,0);let normal=normalize(material.xyz*2.0-1.0);let roughness=material.w;let world=worldPosition(pixel,depth);let origin=world+normal*uniforms.parameters.y;let incident=normalize(world-uniforms.camera.xyz);let reflectionDirection=normalize(mix(reflect(incident,normal),normal,roughness*roughness));let reflectionHit=rqtrace(origin,reflectionDirection);let reflected=shade(reflectionHit,origin,reflectionDirection)*uniforms.parameters.z;var seed=hash(pixel.y*uniforms.dimensions.x+pixel.x+uniforms.dimensions.z*3571u+1u);let giDirection=hemisphere(normal,&seed);let giHit=rqtrace(origin,giDirection);let indirect=shade(giHit,origin,giDirection)*uniforms.parameters.w;let reflectionConfidence=select(0.25,1.0,reflectionHit.tri!=4294967295u&&reflectionHit.t<=uniforms.parameters.x);let giConfidence=select(0.25,1.0,giHit.tri!=4294967295u&&giHit.t<=uniforms.parameters.x);textureStore(reflectionOutput,ipixel,vec4<f32>(reflected,reflectionConfidence));textureStore(giOutput,ipixel,vec4<f32>(indirect,giConfidence)); }\n";

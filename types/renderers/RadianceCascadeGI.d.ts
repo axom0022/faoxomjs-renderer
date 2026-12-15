@@ -1,0 +1,85 @@
+export class RadianceCascadeGI {
+    constructor(deviceOrRenderer: any, options?: {});
+    device: any;
+    cascadeCount: number;
+    resolution: number;
+    baseExtent: number;
+    extentScale: number;
+    maxTriangles: number;
+    intensity: any;
+    maxRadiance: any;
+    minimumDistanceSquared: any;
+    updateInterval: number;
+    center: number[];
+    triangleCount: number;
+    triangleData: Float32Array<ArrayBuffer>;
+    pipeline: any;
+    disposed: boolean;
+    triangleBuffer: any;
+    uniformBuffers: any[];
+    textures: any[];
+    views: any[];
+    bindGroups: any[];
+    stats: {
+        calls: number;
+        frames: number;
+        skipped: number;
+        cascades: number;
+        resolution: number;
+        triangles: number;
+        voxelsUpdated: number;
+        uploads: number;
+        uploadedBytes: number;
+    };
+    assertAlive(): void;
+    createTextures(): void;
+    configure(center: any): this;
+    uploadEmissiveMeshes(meshes: any): this;
+    ensurePipeline(): void;
+    extent(cascade: any): number;
+    encode(encoder: any): this;
+    execute(): this;
+    sampleWGSL(group?: number, firstBinding?: number, name?: string): string;
+    screenWGSL(): string;
+    resizeScreen(width: any, height: any): this;
+    screenTexture: any;
+    screenView: any;
+    screenWidth: any;
+    screenHeight: any;
+    encodeScreen(encoder: any, inputs: any, camera: any, options?: {}): this;
+    screenPipeline: any;
+    screenUniform: any;
+    screenSampler: any;
+    bindings(): {
+        cascades: any[];
+        textures: any[];
+        center: number[];
+        extents: number[];
+        diffuseFallbackView: any;
+        diffuseFallbackTexture: any;
+    };
+    report(): {
+        center: number[];
+        cascadeCount: number;
+        resolution: number;
+        screenWidth: any;
+        screenHeight: any;
+        extents: number[];
+        stats: {
+            calls: number;
+            frames: number;
+            skipped: number;
+            cascades: number;
+            resolution: number;
+            triangles: number;
+            voxelsUpdated: number;
+            uploads: number;
+            uploadedBytes: number;
+        };
+        limitations: {
+            directionality: string;
+        };
+    };
+    dispose(): this;
+}
+export const radianceCascadeInjectWGSL: "\nstruct Uniforms {\n    centerExtent: vec4<f32>,\n    settings: vec4<f32>,\n    counts: vec4<u32>,\n};\nstruct EmissiveTriangle {\n    v0Area: vec4<f32>,\n    v1: vec4<f32>,\n    v2: vec4<f32>,\n    radiance: vec4<f32>,\n};\n@group(0) @binding(0) var<uniform> uniforms: Uniforms;\n@group(0) @binding(1) var<storage, read> triangles: array<EmissiveTriangle>;\n@group(0) @binding(2) var outputVolume: texture_storage_3d<rgba16float, write>;\n\n@compute @workgroup_size(4, 4, 4)\nfn main(@builtin(global_invocation_id) invocation: vec3<u32>) {\n    let resolution = uniforms.counts.x;\n    if (any(invocation >= vec3<u32>(resolution))) { return; }\n    let local = (vec3<f32>(invocation) + 0.5) / f32(resolution) * 2.0 - 1.0;\n    let world = uniforms.centerExtent.xyz + local * uniforms.centerExtent.w;\n    var result = vec3<f32>(0.0);\n    for (var index = 0u; index < uniforms.counts.y; index++) {\n        let triangle = triangles[index];\n        let centroid = (triangle.v0Area.xyz + triangle.v1.xyz + triangle.v2.xyz) / 3.0;\n        let edgeA = triangle.v1.xyz - triangle.v0Area.xyz;\n        let edgeB = triangle.v2.xyz - triangle.v0Area.xyz;\n        let normal = normalize(cross(edgeA, edgeB));\n        let delta = world - centroid;\n        let distanceSquared = max(dot(delta, delta), uniforms.settings.x);\n        let direction = delta * inverseSqrt(distanceSquared);\n        let facing = select(max(dot(normal, direction), 0.0), abs(dot(normal, direction)), triangle.radiance.w < 0.0);\n        let intensity = abs(triangle.radiance.w);\n        let rangeWeight = max(0.0, 1.0 - sqrt(distanceSquared) / max(uniforms.settings.y, 0.0001));\n        result += triangle.radiance.rgb * intensity * triangle.v0Area.w * facing * rangeWeight / distanceSquared;\n    }\n    result = min(result * uniforms.settings.z, vec3<f32>(uniforms.settings.w));\n    textureStore(outputVolume, vec3<i32>(invocation), vec4<f32>(result, 1.0));\n}";

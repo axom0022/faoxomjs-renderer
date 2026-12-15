@@ -1,0 +1,47 @@
+export class FroxelLighting {
+    constructor(zassa: any, zassb: any);
+    renderer: any;
+    gridWidth: number;
+    gridHeight: number;
+    gridDepth: number;
+    width: number;
+    height: number;
+    maxLights: number;
+    density: any;
+    albedo: any;
+    phaseEccentricity: any;
+    temporalWeight: number;
+    lights: any[];
+    currentSlot: number;
+    hasHistory: boolean;
+    previousViewProjection: Matrix4;
+    stats: {
+        frames: number;
+        lights: number;
+        froxels: number;
+    };
+    computeParams: any;
+    lightBuffer: any;
+    resolveParams: any;
+    froxelTextures: any[];
+    compositeTexture: any;
+    opaqueSampler: any;
+    depthCompareSampler: any;
+    dummyDepth: any;
+    buildPipelines(): void;
+    computeModule: any;
+    computePipeline: any;
+    computeLayout: any;
+    resolveModule: any;
+    resolvePipeline: any;
+    resolveLayout: any;
+    setLights(zassa: any): this;
+    setMedia(zassa: any): this;
+    setTemporal(zassa: any): this;
+    writeLightUniform(): this;
+    render(zassa: any, zassb: any, zassc: any): any;
+    readbackFroxels(): Promise<Float32Array<ArrayBuffer>>;
+    readPixels(zassa: any): Promise<Uint8Array<ArrayBuffer>>;
+    dispose(): this;
+}
+import { Matrix4 } from "faoxomjs";

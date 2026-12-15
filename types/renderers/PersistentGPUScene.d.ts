@@ -1,0 +1,71 @@
+export class PersistentGPUScene {
+    constructor(device: any, options: any);
+    device: any;
+    capacity: number;
+    count: number;
+    aliveCount: number;
+    nextid: number;
+    free: any[];
+    generations: Uint32Array<ArrayBuffer>;
+    alive: Uint32Array<ArrayBuffer>;
+    transforms: Float32Array<ArrayBuffer>;
+    previousTransforms: Float32Array<ArrayBuffer>;
+    bounds: Float32Array<ArrayBuffer>;
+    metadata: Uint32Array<ArrayBuffer>;
+    importance: Float32Array<ArrayBuffer>;
+    gpubuffers: any;
+    dirty: any;
+    visibility: Uint32Array<ArrayBuffer>;
+    visibilityframe: number;
+    stats: {
+        created: number;
+        removed: number;
+        uploads: number;
+        uploadedBytes: number;
+        resizes: number;
+        visible: number;
+        candidates: number;
+    };
+    usage(): number;
+    identity(target: any, offset: any): void;
+    ensure(id: any): void;
+    create(values: any): any;
+    valid(id: any, generation: any): boolean;
+    handle(id: any): {
+        id: any;
+        generation: number;
+    };
+    remove(id: any): boolean;
+    setTransform(id: any, matrix: any, initialize: any): this;
+    setBounds(id: any, bounds: any): this;
+    setResources(id: any, geometry: any, material: any, texture: any, animation: any): this;
+    setFlags(id: any, flags: any, cell: any, lod: any): this;
+    setImportance(id: any, value: any): this;
+    mark(name: any, start: any, end: any): this;
+    markall(): this;
+    array(name: any): any;
+    stride(name: any): 1 | 4 | 8 | 16;
+    ensurebuffers(): this;
+    upload(): number;
+    applyVisibility(ids: any, frame: any): this;
+    visibleRecently(id: any, frames: any): boolean;
+    report(): {
+        capacity: number;
+        count: number;
+        alive: number;
+        free: number;
+        cpuBytes: number;
+        gpuBytes: any;
+        stats: {
+            created: number;
+            removed: number;
+            uploads: number;
+            uploadedBytes: number;
+            resizes: number;
+            visible: number;
+            candidates: number;
+        };
+    };
+    destroybuffers(): this;
+    dispose(): this;
+}

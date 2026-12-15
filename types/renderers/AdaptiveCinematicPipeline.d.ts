@@ -1,0 +1,85 @@
+export class AdaptiveCinematicPipeline {
+    constructor(renderer: any, options?: {});
+    renderer: any;
+    device: any;
+    compiler: any;
+    quality: any;
+    hotSwap: any;
+    flightRecorder: any;
+    virtualGeometry: any;
+    virtualShadows: any;
+    radianceCache: any;
+    glossyRadianceCache: any;
+    photoMode: any;
+    paths: Map<any, any>;
+    active: any;
+    pending: any;
+    retired: any[];
+    generation: number;
+    frame: number;
+    retireFrames: number;
+    disposed: boolean;
+    stats: {
+        configurations: number;
+        prepared: number;
+        committed: number;
+        superseded: number;
+        failed: number;
+        frames: number;
+        submissions: number;
+        geometryUpdates: number;
+        shadowUpdates: number;
+        radianceUpdates: number;
+        glossyRadianceUpdates: number;
+        pathFrames: number;
+        photoFrames: number;
+    };
+    assertAlive(): void;
+    registerPath(name: any, adapter: any): this;
+    unregisterPath(name: any): boolean;
+    configure(scene?: {}, capabilities?: {}, goals?: {}): Promise<any>;
+    beginFrame(): any;
+    disposePrepared(candidate: any): void;
+    updateVirtualShadows(frame: any, encoder: any): Promise<void>;
+    updateVirtualGeometry(frame: any): any;
+    render(frame?: {}): Promise<any>;
+    recordFrame(frame: any, started: any, plan: any, geometry: any, output: any): void;
+    report(): {
+        frame: number;
+        active: {
+            name: any;
+            plan: any;
+            generation: any;
+        };
+        pending: {
+            name: any;
+            state: any;
+            generation: any;
+        };
+        retired: number;
+        compiler: any;
+        quality: any;
+        hotSwap: any;
+        virtualGeometry: any;
+        virtualShadows: any;
+        radianceCache: any;
+        glossyRadianceCache: any;
+        photoMode: any;
+        stats: {
+            configurations: number;
+            prepared: number;
+            committed: number;
+            superseded: number;
+            failed: number;
+            frames: number;
+            submissions: number;
+            geometryUpdates: number;
+            shadowUpdates: number;
+            radianceUpdates: number;
+            glossyRadianceUpdates: number;
+            pathFrames: number;
+            photoFrames: number;
+        };
+    };
+    dispose(): this;
+}

@@ -5,14 +5,52 @@
   "type": "module",
   "main": "./index.js",
   "module": "./index.js",
-  "sideEffects": false,
+  "sideEffects": [
+    "./namespace.js"
+  ],
   "exports": {
-    ".": "./index.js",
-    "./*": "./src/renderers/*.js"
+    ".": {
+      "types": "./types/index.d.ts",
+      "import": "./index.js",
+      "default": "./index.js"
+    },
+    "./namespace": {
+      "types": "./types/namespace.d.ts",
+      "import": "./namespace.js",
+      "default": "./namespace.js"
+    },
+    "./integrations": {
+      "types": "./types/integrations/index.d.ts",
+      "import": "./src/integrations/index.js",
+      "default": "./src/integrations/index.js"
+    },
+    "./react": {
+      "types": "./types/integrations/React.d.ts",
+      "import": "./src/integrations/React.js",
+      "default": "./src/integrations/React.js"
+    },
+    "./assets": {
+      "types": "./types/integrations/AssetPipeline.d.ts",
+      "import": "./src/integrations/AssetPipeline.js",
+      "default": "./src/integrations/AssetPipeline.js"
+    },
+    "./quality": {
+      "types": "./types/integrations/RuntimeQuality.d.ts",
+      "import": "./src/integrations/RuntimeQuality.js",
+      "default": "./src/integrations/RuntimeQuality.js"
+    },
+    "./*": {
+      "types": "./types/renderers/*.d.ts",
+      "import": "./src/renderers/*.js",
+      "default": "./src/renderers/*.js"
+    }
   },
   "files": [
     "index.js",
+    "namespace.js",
     "src/renderers",
+    "src/integrations",
+    "types",
     "LICENSE"
   ],
   "peerDependencies": {
@@ -27,5 +65,14 @@
   },
   "publishConfig": {
     "access": "public"
+  },
+  "types": "./types/index.d.ts",
+  "scripts": {
+    "types:check": "tsc -p tsconfig.json",
+    "package:check": "npm pack --dry-run"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3",
+    "faoxomjs": "github:axom0022/faoxomjs"
   }
 }

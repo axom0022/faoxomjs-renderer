@@ -1,0 +1,34 @@
+export class RenderTarget {
+    constructor(zatra: any, zatrb: any, zatrc: any, zatrd: any);
+    renderer: any;
+    options: any;
+    width: number;
+    height: number;
+    texture: any;
+    framebuffer: any;
+    depth: any;
+    depthTexture: any;
+    depthBuffer: boolean;
+    stencilBuffer: boolean;
+    format: any;
+    type: any;
+    minFilter: any;
+    magFilter: any;
+    colorSpace: any;
+    clear: boolean;
+    viewport: any;
+    requestedMsaa: number;
+    textureCount: number;
+    textures: any[];
+    msaaSamples: number;
+    msaaFramebuffer: any;
+    msaaColor: any;
+    msaaDepth: any;
+    setSize(zatra: any, zatrb: any): this;
+    resize(zatra: any, zatrb: any): this;
+    actualType: any;
+    fallback: boolean;
+    incomplete: boolean;
+    settle(): this;
+    dispose(): void;
+}
