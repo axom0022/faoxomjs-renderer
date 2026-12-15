@@ -1,0 +1,31 @@
+{
+  "name": "faoxomjs-renderer",
+  "version": "9.0.0",
+  "description": "Standalone rendering library for FaoxomJS",
+  "type": "module",
+  "main": "./index.js",
+  "module": "./index.js",
+  "sideEffects": false,
+  "exports": {
+    ".": "./index.js",
+    "./*": "./src/renderers/*.js"
+  },
+  "files": [
+    "index.js",
+    "src/renderers",
+    "LICENSE"
+  ],
+  "peerDependencies": {
+    "faoxomjs": "^9.0.0"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/axom0022/faoxomjs-renderer.git"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
