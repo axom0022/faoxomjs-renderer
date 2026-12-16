@@ -5,3 +5,4 @@ export * from "./AdvancedExecution.js";
 export * from "./Reliability.js";
 export * from "./VisualGolden.js";
 export * from "./GLTFCertification.js";
+export * from "./V10Certification.js";
