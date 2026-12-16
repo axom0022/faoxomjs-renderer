@@ -5,6 +5,9 @@ export interface SceneOptimizationOptions {
   deduplicateMaterials?: boolean;
   markStatic?: boolean;
   freezeRoot?: boolean;
+  instantiate?: boolean | { minimumCount?: number; usage?: "static" | "dynamic" | "stream"; frustumCulled?: boolean; retainSources?: boolean; canInstance?(object: Object3D): boolean };
+  pruneAttributes?: boolean;
+  keepAttributes?: string[];
 }
 
 export interface SceneOptimizationReport {
@@ -13,6 +16,8 @@ export interface SceneOptimizationReport {
   materialsDeduplicated: number;
   staticMeshes: number;
   instancingGroups: Array<{ key: string; count: number; objects: Object3D[] }>;
+  attributesPruned?: number;
+  instancing?: { groups: number; sourceMeshes: number; instances: number; skipped: number };
 }
 
 export interface AssetLoadOptions {
@@ -53,3 +58,5 @@ export class RendererAssetPipeline {
 export function geometrySignature(geometry: unknown): string;
 export function materialSignature(material: unknown): string;
 export function optimizeSceneForRenderer(scene: Object3D, options?: SceneOptimizationOptions): SceneOptimizationReport;
+export function instantiateSceneGroups(scene: Object3D, report?: SceneOptimizationReport, options?: { minimumCount?: number; usage?: "static" | "dynamic" | "stream"; frustumCulled?: boolean; retainSources?: boolean; canInstance?(object: Object3D): boolean }): { groups: number; sourceMeshes: number; instances: number; skipped: number };
+export function pruneGeometryAttributes(scene: Object3D, keepAttributes?: string[]): number;

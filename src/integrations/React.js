@@ -1,6 +1,8 @@
 function createFaoxomReactBindings(zaqa) {
     if (!zaqa || typeof zaqa.createElement !== "function") throw new TypeError("A React 18+ runtime is required");
     var zaqb = zaqa.createContext(null);
+    var ParentContext = zaqa.createContext(null);
+    var assetCache = new WeakMap;
     function useFaoxom() {
         var zaqc = zaqa.useContext(zaqb);
         if (!zaqc) throw new Error("useFaoxom must be used inside FaoxomCanvas");
@@ -15,6 +17,45 @@ function createFaoxomReactBindings(zaqa) {
         var zaqe = zaqa.useMemo(zaqc, zaqd || []);
         zaqa.useEffect(function() { return function() { if (zaqe && typeof zaqe.dispose === "function") zaqe.dispose(); }; }, [ zaqe ]);
         return zaqe;
+    }
+    function applyProps(zaqc, zaqd, zaqe) {
+        zaqe = zaqe || {};
+        Object.keys(zaqd).forEach(function(zaqa) {
+            if (zaqa === "children" || zaqa === "object" || zaqa === "type" || zaqa === "args" || zaqa === "attach") return;
+            var zaqb = zaqd[zaqa], zaqf = zaqc[zaqa];
+            if (zaqf && typeof zaqf.set === "function" && Array.isArray(zaqb)) zaqf.set.apply(zaqf, zaqb); else if (zaqf && typeof zaqf.copy === "function" && zaqb && typeof zaqb === "object") zaqf.copy(zaqb); else if (zaqf !== zaqb) zaqc[zaqa] = zaqb;
+        });
+        Object.keys(zaqe).forEach(function(zaqa) { if (!(zaqa in zaqd) && zaqa in zaqc) zaqc[zaqa] = undefined; });
+    }
+    function FaoxomObject(zaqc) {
+        var zaqd = zaqa.useContext(ParentContext);
+        var zaqe = useFaoxom();
+        var zaqf = zaqa.useMemo(function() { return zaqc.object || new zaqc.type(...(zaqc.args || [])); }, [ zaqc.object, zaqc.type, zaqc.args ]);
+        var zaqg = zaqa.useRef({});
+        (zaqa.useLayoutEffect || zaqa.useEffect)(function() { applyProps(zaqf, zaqc, zaqg.current); zaqg.current = zaqc; zaqe.invalidate(); });
+        (zaqa.useLayoutEffect || zaqa.useEffect)(function() {
+            var zaqa = zaqd || zaqe.scene;
+            if (!zaqa) return;
+            if (zaqc.attach) zaqa[zaqc.attach] = zaqf; else if (typeof zaqa.add === "function") zaqa.add(zaqf);
+            zaqe.invalidate();
+            return function() { if (zaqc.attach && zaqa[zaqc.attach] === zaqf) zaqa[zaqc.attach] = null; else if (typeof zaqa.remove === "function") zaqa.remove(zaqf); if (!zaqc.object && zaqc.dispose !== false && zaqf.dispose) zaqf.dispose(); zaqe.invalidate(); };
+        }, [ zaqd, zaqe, zaqf, zaqc.attach ]);
+        return zaqa.createElement(ParentContext.Provider, { value: zaqf }, zaqc.children || null);
+    }
+    function createComponent(zaqc) { return function(zaqd) { return zaqa.createElement(FaoxomObject, Object.assign({}, zaqd, { type: zaqc })); }; }
+    function Primitive(zaqc) { return zaqa.createElement(FaoxomObject, zaqc); }
+    function useLoader(zaqc, zaqd) {
+        var zaqe = assetCache.get(zaqc);
+        if (!zaqe) { zaqe = new Map; assetCache.set(zaqc, zaqe); }
+        var zaqf = zaqe.get(zaqd);
+        if (!zaqf) {
+            var zaqg = { status: "pending", value: null, error: null };
+            zaqg.promise = Promise.resolve(zaqc.loadAsync ? zaqc.loadAsync(zaqd) : zaqc.load(zaqd)).then(function(zaqa) { zaqg.status = "resolved"; zaqg.value = zaqa; }, function(zaqa) { zaqg.status = "rejected"; zaqg.error = zaqa; });
+            zaqe.set(zaqd, zaqg); zaqf = zaqg;
+        }
+        if (zaqf.status === "pending") throw zaqf.promise;
+        if (zaqf.status === "rejected") throw zaqf.error;
+        return zaqf.value;
     }
     function FaoxomCanvas(zaqc) {
         var zaqd = zaqa.useRef(null);
@@ -48,9 +89,9 @@ function createFaoxomReactBindings(zaqa) {
             return function() { zaqCanceled = true; cancelAnimationFrame(zaqf); if (zaqm) zaqm.disconnect(); Promise.resolve(zaql).finally(function() { if (zaqk && typeof zaqk.dispose === "function") zaqk.dispose(); }); zaqe.current = null; };
         }, [ zaqc.createRenderer, zaqc.scene, zaqc.camera, zaqc.frameloop ]);
         var zaqi = Object.assign({}, zaqc.canvasProps || {}, { ref: zaqd });
-        return zaqa.createElement(zaqb.Provider, { value: zaqg }, zaqa.createElement("canvas", zaqi), zaqg ? zaqc.children : null);
+        return zaqa.createElement(zaqb.Provider, { value: zaqg }, zaqa.createElement("canvas", zaqi), zaqg ? zaqa.createElement(ParentContext.Provider, { value: zaqc.scene }, zaqc.children) : null);
     }
-    return { Context: zaqb, FaoxomCanvas: FaoxomCanvas, useFaoxom: useFaoxom, useFrame: useFrame, useFaoxomResource: useFaoxomResource };
+    return { Context: zaqb, ParentContext: ParentContext, FaoxomCanvas: FaoxomCanvas, FaoxomObject: FaoxomObject, Primitive: Primitive, createComponent: createComponent, useFaoxom: useFaoxom, useFrame: useFrame, useFaoxomResource: useFaoxomResource, useLoader: useLoader };
 }
 
 export { createFaoxomReactBindings };

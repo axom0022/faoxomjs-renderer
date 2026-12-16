@@ -178,6 +178,8 @@ export class WebGLRenderer {
     forgetGeometry(zauga: any): this;
     forgetTexture(zauga: any): this;
     purge(zauga: any): this;
+    invalidateGpuState(): this;
+    recover(): Promise<this>;
     dispose(): void;
     enableBlenderFidelity(zauga: any): any;
 }

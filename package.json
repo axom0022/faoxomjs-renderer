@@ -19,6 +19,11 @@
       "import": "./namespace.js",
       "default": "./namespace.js"
     },
+    "./namespace/full": {
+      "types": "./types/namespace-full.d.ts",
+      "import": "./namespace-full.js",
+      "default": "./namespace-full.js"
+    },
     "./integrations": {
       "types": "./types/integrations/index.d.ts",
       "import": "./src/integrations/index.js",
@@ -48,6 +53,7 @@
   "files": [
     "index.js",
     "namespace.js",
+    "namespace-full.js",
     "src/renderers",
     "src/integrations",
     "types",
@@ -69,7 +75,8 @@
   "types": "./types/index.d.ts",
   "scripts": {
     "types:check": "tsc -p tsconfig.json",
-    "package:check": "npm pack --dry-run"
+    "package:check": "npm pack --dry-run",
+    "source:verify": "node scripts/verify-engine-mirror.mjs"
   },
   "devDependencies": {
     "typescript": "^5.9.3",

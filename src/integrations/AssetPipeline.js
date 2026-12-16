@@ -1,4 +1,4 @@
-import { GLTFLoader } from "faoxomjs";
+import { GLTFLoader, InstancedMesh } from "faoxomjs";
 
 function faoxomhasharray(zaqa) {
     if (!zaqa || !zaqa.length) return "0";
@@ -75,6 +75,62 @@ function optimizeSceneForRenderer(zaqa, zaqb) {
     return zaqe;
 }
 
+function instantiateSceneGroups(zaqa, zaqb, zaqc) {
+    zaqc = zaqc || {};
+    zaqb = zaqb || optimizeSceneForRenderer(zaqa, zaqc);
+    var zaqd = Math.max(2, zaqc.minimumCount || 2), zaqe = { groups: 0, sourceMeshes: 0, instances: 0, skipped: 0 };
+    for (var zaqf = 0; zaqf < zaqb.instancingGroups.length; zaqf++) {
+        var zaqg = zaqb.instancingGroups[zaqf], zaqh = new Map;
+        for (var zaqi = 0; zaqi < zaqg.objects.length; zaqi++) {
+            var zaqj = zaqg.objects[zaqi], zaqk = zaqj.parent;
+            var zaql = zaqj.userData && (zaqj.userData.animated || zaqj.userData.noInstancing);
+            if (!zaqk || Array.isArray(zaqj.material) || zaqj.skeleton || zaql || zaqj.morphTargetInfluences && zaqj.morphTargetInfluences.length || zaqc.canInstance && !zaqc.canInstance(zaqj)) { zaqe.skipped++; continue; }
+            var zaqm = [ zaqj.visible !== false, zaqj.castShadow, zaqj.receiveShadow, zaqj.renderOrder || 0, (zaqj.layers || zaqj.renderLayers) && (zaqj.layers || zaqj.renderLayers).mask ].join(":");
+            var zaqn = zaqk.uuid || zaqk.id || zaqk;
+            var zaqo = zaqn + ":" + zaqm;
+            if (!zaqh.has(zaqo)) zaqh.set(zaqo, { parent: zaqk, objects: [] });
+            zaqh.get(zaqo).objects.push(zaqj);
+        }
+        zaqh.forEach(function(zaqp) {
+            var zaqb = zaqp.objects, zaqh = zaqp.parent;
+            if (zaqb.length < zaqd) { zaqe.skipped += zaqb.length; return; }
+            var zaqi = zaqb[0], zaqj = new InstancedMesh(zaqi.geometry, zaqi.material, zaqb.length);
+            zaqj.name = (zaqi.name || "mesh") + "_instances";
+            zaqj.visible = zaqi.visible;
+            zaqj.castShadow = zaqi.castShadow;
+            zaqj.receiveShadow = zaqi.receiveShadow;
+            zaqj.renderOrder = zaqi.renderOrder;
+            var zaqr = zaqj.layers || zaqj.renderLayers, zaqs = zaqi.layers || zaqi.renderLayers;
+            if (zaqr && zaqs) zaqr.mask = zaqs.mask;
+            zaqj.frustumCulled = zaqc.frustumCulled === undefined ? false : !!zaqc.frustumCulled;
+            zaqj.userData = Object.assign({}, zaqi.userData, { optimizedInstancing: true, sourceCount: zaqb.length, resourceOwnership: "shared", sourceObjects: zaqc.retainSources ? zaqb.slice() : undefined });
+            for (var zaqk = 0; zaqk < zaqb.length; zaqk++) {
+                var zaql = zaqb[zaqk];
+                if (zaql.updateMatrix) zaql.updateMatrix();
+                zaqj.setMatrixAt(zaqk, zaql.matrix);
+            }
+            zaqj.setInstanceUsage(zaqc.usage || "static");
+            zaqh.add(zaqj);
+            for (var zaqm = 0; zaqm < zaqb.length; zaqm++) zaqh.remove(zaqb[zaqm]);
+            zaqe.groups++; zaqe.sourceMeshes += zaqb.length; zaqe.instances += zaqb.length;
+        });
+    }
+    if (zaqa && zaqa.updateMatrixWorld) zaqa.updateMatrixWorld(true);
+    return zaqe;
+}
+
+function pruneGeometryAttributes(zaqa, zaqb) {
+    zaqb = new Set(zaqb || [ "position", "normal", "uv", "tangent", "color", "skinIndex", "skinWeight", "uv1" ]);
+    var zaqc = 0;
+    if (!zaqa || !zaqa.traverse) return zaqc;
+    zaqa.traverse(function(zaqa) {
+        var zaqd = zaqa.geometry && zaqa.geometry.attributes;
+        if (!zaqd) return;
+        Object.keys(zaqd).forEach(function(zaqa) { if (!zaqb.has(zaqa)) { delete zaqd[zaqa]; zaqc++; } });
+    });
+    return zaqc;
+}
+
 class RendererAssetPipeline {
     constructor(zaqa) {
         zaqa = zaqa || {};
@@ -117,11 +173,14 @@ class RendererAssetPipeline {
             if (zaqa.options.signal && zaqa.options.signal.aborted) throw new DOMException("Asset load aborted", "AbortError");
             var zaqc = zaqb.scene || zaqb;
             for (var zaqd = 0; zaqd < this.transforms.length; zaqd++) zaqc = await this.transforms[zaqd](zaqc, zaqb, zaqa.options) || zaqc;
-            var zaqe = optimizeSceneForRenderer(zaqc, Object.assign({}, this.optimizeOptions, zaqa.options.optimize));
-            var zaqf = { asset: zaqb, scene: zaqc, optimization: zaqe, url: zaqa.url };
-            if (zaqa.options.cache !== false) this.cache.set(zaqa.url, zaqf);
+            var zaqe = Object.assign({}, this.optimizeOptions, zaqa.options.optimize);
+            var zaqf = optimizeSceneForRenderer(zaqc, zaqe);
+            if (zaqe.pruneAttributes) zaqf.attributesPruned = pruneGeometryAttributes(zaqc, zaqe.keepAttributes);
+            if (zaqe.instantiate) zaqf.instancing = instantiateSceneGroups(zaqc, zaqf, typeof zaqe.instantiate === "object" ? zaqe.instantiate : zaqe);
+            var zaqg = { asset: zaqb, scene: zaqc, optimization: zaqf, url: zaqa.url };
+            if (zaqa.options.cache !== false) this.cache.set(zaqa.url, zaqg);
             this.metrics.loaded++;
-            return zaqf;
+            return zaqg;
         } catch (zaqb) { this.metrics.failed++; throw zaqb; }
     }
     preload(zaqa, zaqb) { return Promise.all(zaqa.map(function(zaqa) { return this.load(zaqa, zaqb); }, this)); }
@@ -133,4 +192,4 @@ class RendererAssetPipeline {
     clear(zaqa) { var zaqb = Array.from(this.cache.keys()); for (var zaqc = 0; zaqc < zaqb.length; zaqc++) this.evict(zaqb[zaqc], zaqa); }
 }
 
-export { RendererAssetPipeline, geometrySignature, materialSignature, optimizeSceneForRenderer };
+export { RendererAssetPipeline, geometrySignature, instantiateSceneGroups, materialSignature, optimizeSceneForRenderer, pruneGeometryAttributes };
