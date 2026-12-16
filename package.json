@@ -1,6 +1,6 @@
 {
   "name": "faoxomjs-renderer",
-  "version": "9.0.0",
+  "version": "10.0.0",
   "description": "Standalone rendering library for FaoxomJS",
   "type": "module",
   "main": "./index.js",
@@ -60,7 +60,7 @@
     "LICENSE"
   ],
   "peerDependencies": {
-    "faoxomjs": "^9.0.0"
+    "faoxomjs": "^10.0.0"
   },
   "engines": {
     "node": ">=18"
