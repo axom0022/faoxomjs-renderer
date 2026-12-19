@@ -122,6 +122,14 @@ import { RendererAssetPipeline } from "faoxomjs-renderer/assets";
 import { RendererLifecycleManager } from "faoxomjs-renderer/quality";
 ```
 
+## Verification
+
+```bash
+npm run types:check
+npm run source:verify
+npm run package:check
+```
+
 ---
 
 # [OUR DISCORD SERVER](https://discord.gg/Sps39CydcZ)
