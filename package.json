@@ -3,16 +3,18 @@
   "version": "10.0.0",
   "description": "Standalone rendering library for FaoxomJS",
   "type": "module",
-  "main": "./index.js",
-  "module": "./index.js",
+  "main": "./faoxomrenderer.js",
+  "module": "./faoxomrenderer.js",
+  "unpkg": "./faoxomrenderer.js",
+  "jsdelivr": "./faoxomrenderer.js",
   "sideEffects": [
     "./namespace.js"
   ],
   "exports": {
     ".": {
       "types": "./types/index.d.ts",
-      "import": "./index.js",
-      "default": "./index.js"
+      "import": "./faoxomrenderer.js",
+      "default": "./faoxomrenderer.js"
     },
     "./namespace": {
       "types": "./types/namespace.d.ts",
@@ -48,10 +50,15 @@
       "types": "./types/renderers/*.d.ts",
       "import": "./src/renderers/*.js",
       "default": "./src/renderers/*.js"
+    },
+    "./faoxomrenderer": {
+      "types": "./types/index.d.ts",
+      "import": "./faoxomrenderer.js",
+      "default": "./faoxomrenderer.js"
     }
   },
   "files": [
-    "index.js",
+    "faoxomrenderer.js",
     "namespace.js",
     "namespace-full.js",
     "src/renderers",
