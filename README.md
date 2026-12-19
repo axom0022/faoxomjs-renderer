@@ -12,7 +12,61 @@ FaoxomJS Renderer is the standalone rendering package for FaoxomJS. It includes 
 
 ---
 
-## Quick Start
+## CDN Usage
+
+Use the versioned jsDelivr modules with an import map:
+
+```html
+<script type="importmap">
+{
+  "imports": {
+    "faoxomjs": "https://cdn.jsdelivr.net/gh/axom0022/faoxomjs@v10.0.0/esm/index.js"
+  }
+}
+</script>
+
+<script type="module">
+  import {
+    Scene,
+    PerspectiveCamera,
+    Mesh,
+    BoxGeometry,
+    PhysicalMaterial,
+    DirectionalLight,
+    WebGLRenderer
+  } from "https://cdn.jsdelivr.net/gh/axom0022/faoxomjs-renderer@main/faoxomrenderer.js";
+
+  const scene = new Scene();
+  const camera = new PerspectiveCamera(60, innerWidth / innerHeight, 0.1, 1000);
+  camera.position.set(0, 2, 5);
+
+  const renderer = new WebGLRenderer({ antialias: true });
+  renderer.setSize(innerWidth, innerHeight);
+  document.body.appendChild(renderer.domElement);
+
+  const cube = new Mesh(
+    new BoxGeometry(1, 1, 1),
+    new PhysicalMaterial({ color: 0x0077ff })
+  );
+  scene.add(cube);
+  scene.add(new DirectionalLight(0xffffff, 2));
+
+  function animate() {
+    requestAnimationFrame(animate);
+    cube.rotation.y += 0.01;
+    renderer.render(scene, camera);
+  }
+  animate();
+</script>
+```
+
+Renderer CDN entry:
+
+```text
+https://cdn.jsdelivr.net/gh/axom0022/faoxomjs-renderer@main/faoxomrenderer.js
+```
+
+## NPM & Bundlers
 
 Install directly from GitHub:
 
