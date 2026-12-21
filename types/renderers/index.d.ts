@@ -145,3 +145,6 @@ export * from "./VirtualGeometryStressCertification.js";
 export * from "./WebGPUSpectralPathTracingProvider.js";
 export * from "./AnalyticDifferentiableRendering.js";
 export * from "./VirtualGeometryPathTracingAdapter.js";
+export * from "./LargeWorldOrigin.js";
+export * from "./LODRegionGraph.js";
+export * from "./WebGPUCompilationManager.js";

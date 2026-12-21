@@ -83,7 +83,8 @@
   "scripts": {
     "types:check": "tsc -p tsconfig.json",
     "package:check": "npm pack --dry-run",
-    "source:verify": "node scripts/verify-engine-mirror.mjs"
+    "source:verify": "node scripts/verify-engine-mirror.mjs",
+    "validate:advanced": "node scripts/validate-advanced-foundations.mjs"
   },
   "devDependencies": {
     "typescript": "^5.9.3",

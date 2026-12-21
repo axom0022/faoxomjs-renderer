@@ -1,8 +1,6 @@
 export * from "faoxomjs";
 export * from "./renderers/index.js";
 export * from "./integrations/index.js";
-
-// Renderer package declarations take precedence over legacy engine compatibility declarations.
 export { CascadedShadowMap } from "./renderers/CascadedShadowMap.js";
 export { IBLShadowProbe, IBLShadowSystem } from "./renderers/IBLShadowSystem.js";
 export { OutlineRenderer } from "./renderers/OutlineRenderer.js";
