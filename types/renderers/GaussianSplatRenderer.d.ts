@@ -6,6 +6,10 @@ export class GaussianSplatRenderer {
     height: number;
     cutoff: number;
     dilation: number;
+    mipSplatMode: "off" | "on" | "auto";
+    mipSplatThreshold: number;
+    setMipSplatOptions(options?: { mode?: "off" | "on" | "auto"; cutoff?: number; dilation?: number; threshold?: number }): this;
+    getMipSplatOptions(): { mode: "off" | "on" | "auto"; cutoff: number; dilation: number; threshold: number };
     count: number;
     padded: number;
     stageStaging: any;

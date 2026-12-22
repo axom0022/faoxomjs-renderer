@@ -1516,6 +1516,10 @@ class WebGLRenderer {
         return this.renderQueue;
     }
     getAttributeType(zauga) {
+        if (zauga && zauga.isFloat16BufferAttribute) {
+            if (this.gl.HALF_FLOAT === undefined) throw new Error("Float16BufferAttribute requires half-float vertex support");
+            return this.gl.HALF_FLOAT;
+        }
         var zaugb = zauga.array;
         if (zaugb instanceof Uint8Array || zaugb instanceof Uint8ClampedArray) return this.gl.UNSIGNED_BYTE;
         if (zaugb instanceof Int8Array) return this.gl.BYTE;

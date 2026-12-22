@@ -96,6 +96,8 @@ export class WebGPURenderer {
     _shaderModuleCache: {};
     _nodeBaseCode: any;
     megaVertexBuffers(zauma: any, zaumb: any): any;
+    getVertexFormat(attribute: any): string;
+    getVertexBufferLayout(attribute: any, shaderLocation?: number, stepMode?: "vertex" | "instance"): any;
     setMegaMaterials(zauma: any): this;
     megaMaterialBuffer: any;
     megaMaterialCount: number;
