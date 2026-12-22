@@ -5,6 +5,8 @@ export class ResourceLedger {
     constructor(zatsa: any);
     label: any;
     enabled: boolean;
+    captureCreators: boolean;
+    budgets: Record<string, number>;
     _resources: Map<any, any>;
     _live: {
         buffer: number;
@@ -55,6 +57,9 @@ export class ResourceLedger {
     forget(zatsa: any): boolean;
     attach(zatsa: any): any;
     attachRenderer(zatsa: any): this;
+    setBudget(type: string, bytes: number | null): this;
+    creatorReport(): Array<{ creator: string; count: number; bytes: number; types: Record<string, number> }>;
+    budgetWarnings(): Array<{ type: string; used: number; budget: number; over: number; ratio: number }>;
     snapshot(): {
         live: {};
         bytes: {};
