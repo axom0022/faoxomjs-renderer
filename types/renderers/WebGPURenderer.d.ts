@@ -17,6 +17,9 @@ export interface WebGPURendererOptions {
 
 export class WebGPURenderer {
     constructor(options?: WebGPURendererOptions);
+    frameAutoUpdate: boolean;
+    frameUpdates: any;
+    updateFrame(timestamp?: number, context?: any): any;
     canvas: any;
     device: any;
     adapter: any;

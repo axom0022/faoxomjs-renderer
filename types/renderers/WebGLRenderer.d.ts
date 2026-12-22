@@ -1,10 +1,13 @@
 export interface WebGLRendererOptions extends WebGLContextAttributes {
-    canvas?: HTMLCanvasElement | OffscreenCanvas; append?: boolean; pixelRatio?: number; clearColor?: number | string; clearAlpha?: number; outputColorSpace?: "srgb" | "linear"; autoClear?: boolean; autoBatch?: boolean; autoBatchMin?: number; logarithmicDepthBuffer?: boolean; toneMapping?: "aces" | "reinhard" | "none" | number; exposure?: number; gamma?: number;
+    canvas?: HTMLCanvasElement | OffscreenCanvas; append?: boolean; pixelRatio?: number; clearColor?: number | string; clearAlpha?: number; outputColorSpace?: "srgb" | "linear"; autoClear?: boolean; autoBatch?: boolean; autoBatchMin?: number; logarithmicDepthBuffer?: boolean; toneMapping?: "aces" | "reinhard" | "none" | number; exposure?: number; gamma?: number; frameAutoUpdate?: boolean;
 }
 export interface DirectRenderOptions { updateCamera?: boolean; updateObjects?: boolean; clear?: boolean; clearColor?: number | string | object | false; clearAlpha?: number; resetState?: boolean; lights?: object[]; fog?: object | null; environment?: object | null; }
 
 export class WebGLRenderer {
     constructor(options?: WebGLRendererOptions);
+    frameAutoUpdate: boolean;
+    frameUpdates: any;
+    updateFrame(timestamp?: number, context?: any): any;
     canvas: any;
     context: any;
     gl: any;

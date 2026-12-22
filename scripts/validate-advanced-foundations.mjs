@@ -8,6 +8,14 @@ import { PhysicalLightingModel } from "../src/renderers/PhysicalLightingModel.js
 import { RendererDiagnostics } from "../src/renderers/RendererDiagnostics.js";
 import { GutterFillGenerator } from "../src/renderers/GutterFillGenerator.js";
 import { SeamStitchGenerator } from "../src/renderers/SeamStitchGenerator.js";
+import { DeprecationRegistry } from "../src/renderers/DeprecationRegistry.js";
+import { FrameUpdateController } from "../src/renderers/FrameUpdateController.js";
+import { SynchronizedFrameTimeline } from "../src/renderers/SynchronizedFrameTimeline.js";
+import { LargeWorldCoordinator } from "../src/renderers/LargeWorldCoordinator.js";
+import { IndirectLightingContext } from "../src/renderers/IndirectLightingContext.js";
+import { ProbeGridBaker } from "../src/renderers/ProbeGridBaker.js";
+import { PhysicsOriginAdapter } from "../src/renderers/PhysicsOriginAdapter.js";
+import { installLegacyMigrations } from "../src/renderers/LegacyMigrationCatalog.js";
 
 const object = { position: { x: 125000, y: 20, z: -34000 }, updates: 0, updateMatrixWorld() { this.updates++; } };
 const world = new LargeWorldOrigin({ threshold: 100000, granularity: 1000 }).register(object);
@@ -74,11 +82,32 @@ const gaussianSource = await readFile(new URL("../src/renderers/GaussianSplatRen
 assert.match(gaussianSource, /setMipSplatOptions/);
 assert.match(gaussianSource, /camera\.mipSplat/);
 
-const diagnostics = new RendererDiagnostics({ ledger: ledger, compilation: compilation, frameBudgetMs: 8, profiler: { frameSnapshot() { return { totalGpuMs: 12, totalCpuMs: 4 }; } } });
+const deprecations = installLegacyMigrations(new DeprecationRegistry({ version: "10" }));
+let deprecatedWarnings = 0; deprecations.onWarning(function() { deprecatedWarnings++; }); deprecations.use("iblIrradiance");
+assert.equal(deprecatedWarnings, 1);
+const frames = new FrameUpdateController({ frameAutoUpdate: false }); let frameUpdates = 0; frames.add(function() { frameUpdates++; });
+frames.updateFrame(1000); frames.updateFrame(1016); assert.equal(frameUpdates, 2); assert.ok(Math.abs(frames.delta - .016) < .00001);
+const timeline = new SynchronizedFrameTimeline(); timeline.calibrate(10, 8); timeline.beginFrame(1, 10); timeline.addEvent("main", 8, 9, { source: "gpu" }); timeline.endFrame(12);
+assert.equal(timeline.snapshot().frames[0].events[0].start, 10); assert.equal(timeline.toTrace().traceEvents.length, 1);
+const coordinatedOrigin = new LargeWorldOrigin({ threshold: 10, granularity: 10 }); let physicsShift = null;
+const physicsAdapter = new PhysicsOriginAdapter({ shiftOrigin(value) { physicsShift = value; } });
+const coordinator = new LargeWorldCoordinator(coordinatedOrigin).register("physics", physicsAdapter); coordinatedOrigin.update({ x: 22, y: 0, z: 0 });
+assert.deepEqual(physicsShift, { x: 20, y: 0, z: 0 }); assert.equal(coordinator.report().shifts, 1); coordinator.dispose();
+const indirect = new IndirectLightingContext({ diffuse: [ .2, .3, .4 ], specular: function() { return [ .5, .6, .7 ]; } });
+assert.deepEqual(indirect.evaluateDiffuse(), [ .2, .3, .4 ]); assert.deepEqual(indirect.evaluateSpecular(), [ .5, .6, .7 ]);
+const bake = await new ProbeGridBaker({ raysPerProbe: 6 }).bake([ [ 0, 0, 0 ] ], async function() { return [ 1, .5, .25 ]; });
+assert.deepEqual(bake.probes[0].irradiance, [ 1, .5, .25 ]);
+assert.match(PhysicalLightingModel.wgsl(), /energyCompensation/); assert.match(PhysicalLightingModel.glsl(), /energyCompensation/);
+assert.match(webGLSource, /F\*energyCompensation/); assert.match(webGLSource, /lightType\[i\]==4/);
+assert.match(webGPUSource, /f \* energyCompensation/);
+assert.ok(compilation.report().events.some(function(event) { return event.type === "complete"; }));
+
+const diagnostics = new RendererDiagnostics({ ledger: ledger, compilation: compilation, timeline: timeline, deprecations: deprecations, frameBudgetMs: 8, profiler: { frameSnapshot() { return { totalGpuMs: 12, totalCpuMs: 4 }; } } });
 const diagnosticReport = diagnostics.inspect();
 assert.ok(diagnosticReport.warnings.some(function(warning) { return warning.code === "frameBudget"; }));
 assert.ok(diagnosticReport.warnings.some(function(warning) { return warning.code === "memoryBudget"; }));
+assert.equal(diagnosticReport.timeline.frames.length, 1); assert.equal(diagnosticReport.deprecations.events.length, 1); assert.equal(diagnostics.capture("validation").trace.traceEvents.length, 1);
 resourceA.destroy(); resourceB.destroy();
 assert.equal(ledger.snapshot().totalBytes, 0);
 
-console.log(JSON.stringify({ format: "faoxom-renderer-advanced-foundations-3", largeWorld: world.snapshot(), lod: { medium: medium, high: restored.select("center", 800, 9) }, compilation: compilation.report(), memory: memory, lighting: { multiBounce: multiBounce }, diagnostics: { warnings: diagnosticReport.warnings.length }, correctness: true }, null, 2));
+console.log(JSON.stringify({ format: "faoxom-renderer-advanced-foundations-4", largeWorld: world.snapshot(), lod: { medium: medium, high: restored.select("center", 800, 9) }, compilation: compilation.report(), memory: memory, lighting: { multiBounce: multiBounce }, diagnostics: { warnings: diagnosticReport.warnings.length }, correctness: true }, null, 2));
