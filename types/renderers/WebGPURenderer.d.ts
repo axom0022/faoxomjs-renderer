@@ -13,11 +13,14 @@ export interface WebGPURendererOptions {
     depthFormat?: string;
     sampleCount?: number;
     advancedLighting?: boolean | Record<string, unknown>;
+    frameAutoUpdate?: boolean;
+    highPrecisionWorld?: boolean;
 }
 
 export class WebGPURenderer {
     constructor(options?: WebGPURendererOptions);
     frameAutoUpdate: boolean;
+    highPrecisionWorld: boolean;
     frameUpdates: any;
     updateFrame(timestamp?: number, context?: any): any;
     canvas: any;

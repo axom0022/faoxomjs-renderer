@@ -55,7 +55,7 @@ export class FrameProfiler {
     resolve(zasra: any): this;
     endFrame(zasra: any): this;
     _readTimestamps(): any;
-    _finishFrame(): void;
+    _finishFrame(frame?: any): void;
     _ensureOverlay(): HTMLCanvasElement;
     _drawOverlay(): void;
     exportTrace(): {
