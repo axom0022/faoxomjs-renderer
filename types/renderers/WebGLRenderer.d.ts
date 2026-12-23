@@ -4,6 +4,7 @@ export interface WebGLRendererOptions extends WebGLContextAttributes {
 export interface DirectRenderOptions { updateCamera?: boolean; updateObjects?: boolean; clear?: boolean; clearColor?: number | string | object | false; clearAlpha?: number; resetState?: boolean; lights?: object[]; fog?: object | null; environment?: object | null; }
 
 export class WebGLRenderer {
+  compiledWorldRuntime: any;
     constructor(options?: WebGLRendererOptions);
     frameAutoUpdate: boolean;
     highPrecisionWorld: boolean;

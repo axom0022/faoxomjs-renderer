@@ -18,6 +18,7 @@ export interface WebGPURendererOptions {
 }
 
 export class WebGPURenderer {
+  compiledWorldRuntime: any;
     constructor(options?: WebGPURendererOptions);
     frameAutoUpdate: boolean;
     highPrecisionWorld: boolean;
