@@ -177,3 +177,5 @@ export * from "./DynamicProbeEcosystem.js";
 export * from "./InfiniteWorldRadianceStreaming.js";
 export * from "./HighPrecisionInstances.js";
 export * from "./GPUDrivenEverythingPipeline.js";
+export * from "./WorldExecutionPlan.js";
+export * from "./ConservativeVisibilitySystem.js";
