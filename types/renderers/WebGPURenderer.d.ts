@@ -21,6 +21,9 @@ export class WebGPURenderer {
     constructor(options?: WebGPURendererOptions);
     frameAutoUpdate: boolean;
     highPrecisionWorld: boolean;
+    probeVolume: any;
+    setProbeVolume(volume: any): this;
+    probeVolumeResources(): any;
     frameUpdates: any;
     updateFrame(timestamp?: number, context?: any): any;
     canvas: any;
