@@ -6,6 +6,7 @@ export interface DirectRenderOptions { updateCamera?: boolean; updateObjects?: b
 export class WebGLRenderer {
     constructor(options?: WebGLRendererOptions);
     frameAutoUpdate: boolean;
+    highPrecisionWorld: boolean;
     frameUpdates: any;
     updateFrame(timestamp?: number, context?: any): any;
     canvas: any;
