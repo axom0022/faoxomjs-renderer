@@ -1,7 +1,5 @@
 import { FloatType, HalfFloatType, LinearFilter, NearestFilter, RGBA16FFormat, RGBAFormat, UnsignedByteType, faoxomstate } from "faoxomjs";
-
 import { faoxomvalue } from "faoxomjs";
-
 import { DepthTexture } from "faoxomjs";
 
 class RenderTarget {

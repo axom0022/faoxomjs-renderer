@@ -1,9 +1,6 @@
 import { faoxomvalue } from "faoxomjs";
-
 import { RenderTarget } from "./RenderTarget.js";
-
 import { PostProcessPass } from "./PostProcessPass.js";
-
 import { SSSSProfile } from "faoxomjs";
 
 class SSSPass extends PostProcessPass {

@@ -181,3 +181,5 @@ export * from "./WorldExecutionPlan.js";
 export * from "./ConservativeVisibilitySystem.js";
 export * from "./CompiledWorldRuntime.js";
 export * from "./VisibilityEvidenceProviders.js";
+
+export * from "./FaoxomRenderer.js";

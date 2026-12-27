@@ -1,5 +1,4 @@
 import { faoxomvalue } from "faoxomjs";
-
 import { PostProcessPass } from "./PostProcessPass.js";
 
 class BloomPass extends PostProcessPass {

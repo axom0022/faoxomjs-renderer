@@ -1,13 +1,8 @@
 import { Color, Matrix4 } from "faoxomjs";
-
 import { InstancedMesh, Line, LineLoop, LineSegments, Mesh, Points } from "faoxomjs";
-
 import { BasicMaterial, LineBasicMaterial, LineMaterial, PointsMaterial } from "faoxomjs";
-
 import { CubeTexture } from "faoxomjs";
-
 import { HiZBuffer } from "./HiZBuffer.js";
-
 import { HiZOcclusion, gdrwgsl } from "./HiZOcclusion.js";
 
 class GPUDrivenPipeline {

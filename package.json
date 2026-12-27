@@ -1,6 +1,6 @@
 {
   "name": "faoxomjs-renderer",
-  "version": "11.0.0",
+  "version": "12.3.0",
   "description": "Standalone rendering library for FaoxomJS",
   "type": "module",
   "main": "./faoxomrenderer.js",
@@ -55,10 +55,16 @@
       "types": "./types/index.d.ts",
       "import": "./faoxomrenderer.js",
       "default": "./faoxomrenderer.js"
+    },
+    "./facade": {
+      "types": "./types/facade.d.ts",
+      "import": "./facade.js",
+      "default": "./facade.js"
     }
   },
   "files": [
     "faoxomrenderer.js",
+    "facade.js",
     "namespace.js",
     "namespace-full.js",
     "src/renderers",
@@ -67,7 +73,7 @@
     "LICENSE"
   ],
   "peerDependencies": {
-    "faoxomjs": "^11.0.0"
+    "faoxomjs": "^12.3.0"
   },
   "engines": {
     "node": ">=18"
@@ -84,10 +90,12 @@
     "types:check": "tsc -p tsconfig.json",
     "package:check": "npm pack --dry-run",
     "source:verify": "node scripts/verify-engine-mirror.mjs",
-    "validate:advanced": "node scripts/validate-advanced-foundations.mjs"
+    "validate:advanced": "node scripts/validate-advanced-foundations.mjs",
+    "validate:facade": "node scripts/validate-facade.mjs",
+    "test": "npm run types:check && npm run source:verify -- ../faoxom-maturity-work/engine && npm run validate:advanced && npm run validate:facade && npm run package:check"
   },
   "devDependencies": {
     "typescript": "^5.9.3",
-    "faoxomjs": "github:axom0022/faoxomjs"
+    "faoxomjs": "^12.3.0"
   }
 }

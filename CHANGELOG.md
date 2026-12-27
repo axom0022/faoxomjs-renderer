@@ -1,5 +1,27 @@
 # Changelog
 
+## v12.3.0
+
+FaoxomJS Renderer 12.3 synchronizes the standalone renderer with FaoxomJS 12.3.0.
+
+### Added
+
+- Lightweight `faoxomjs-renderer/facade` entry with dynamically loaded WebGL and WebGPU backends.
+- Renderer plugin registry, prioritized lifecycle hooks, custom passes, capabilities, and reporting.
+- Adaptive renderer runtime, dirty-frame scheduling, fallback policy, safe GPU resources, static mega-buffers, world submission execution, offline rendering, and workload coordination modules.
+- TypeScript declarations and permanent cold-import validation for the facade.
+
+### Updated
+
+- Synchronized 196 renderer implementation bodies with FaoxomJS 12.3.0.
+- Updated compiled-world cost modeling, visibility state updates, renderer diagnostics, resource management, and WebGL/WebGPU execution paths.
+- Updated the `faoxomjs` peer dependency to `^12.3.0`.
+
+### Compatibility
+
+- Retained the existing root, namespace, full namespace, integrations, React, assets, quality, and direct renderer-module exports.
+- Added the lightweight facade as an additive entry so existing imports remain valid.
+
 ## v11.0.0
 
 FaoxomJS Renderer v11 is the coordinated renderer release for FaoxomJS 11.

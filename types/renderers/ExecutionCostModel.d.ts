@@ -1,0 +1,1 @@
+export class ExecutionCostModel { constructor(options?: any); observe(key: string, milliseconds: number, weight?: number): this; estimate(key: string, fallback?: number): number; choose(candidates: any[], budget?: number): any; reset(key?: string): this; report(): any; }

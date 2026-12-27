@@ -1,5 +1,4 @@
 import { Matrix4 } from "faoxomjs";
-
 import { VirtualGeometryGPUHierarchy } from "./VirtualGeometryGPUHierarchy.js";
 
 const virtualGeometryCullWGSL = `

@@ -1,4 +1,5 @@
 import { ReSTIRReservoir } from "./ReSTIRDirectLighting.js";
+
 const restirIndirectLightingWGSL=`
 struct IndirectSample { secondaryPosition: vec4<f32>, secondaryNormal: vec4<f32>, radiancePdf: vec4<f32>, directionDistance: vec4<f32> };
 fn indirectReconnectionJacobian(sourcePrimary:vec3<f32>,destinationPrimary:vec3<f32>,sample:IndirectSample)->f32{

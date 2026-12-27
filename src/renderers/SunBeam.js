@@ -1,5 +1,4 @@
 import { DirectionalLight } from "faoxomjs";
-
 import { CascadedShadowMap } from "./CascadedShadowMap.js";
 
 class SunBeam extends DirectionalLight {

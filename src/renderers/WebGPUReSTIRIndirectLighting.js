@@ -1,4 +1,5 @@
 import { Matrix4 } from "faoxomjs";
+
 const restirIndirectCandidateWGSL=`
 struct Uniforms { currentInverse:mat4x4<f32>, previousInverse:mat4x4<f32>, dimensions:vec4<u32>, settings:vec4<f32> };
 struct Reservoir { secondaryPosition:vec4<f32>, secondaryNormal:vec4<f32>, radiancePdf:vec4<f32>, data:vec4<f32> };

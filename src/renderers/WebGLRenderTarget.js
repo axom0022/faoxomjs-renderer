@@ -1,5 +1,4 @@
 import { faoxomstate } from "faoxomjs";
-
 import { RenderTarget } from "./RenderTarget.js";
 
 class WebGLRenderTarget extends RenderTarget {

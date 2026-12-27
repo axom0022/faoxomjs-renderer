@@ -1,43 +1,23 @@
 import { BloomPass } from "./BloomPass.js";
-
 import { BokehDepthOfFieldPass } from "./BokehDepthOfFieldPass.js";
-
 import { ColorGradePass } from "./ColorGradePass.js";
-
 import { FXAAPass } from "./FXAAPass.js";
-
 import { GTAOPass } from "./GTAOPass.js";
-
 import { HBAOPass } from "./HBAOPass.js";
-
 import { MotionBlurPass } from "./MotionBlurPass.js";
-
 import { PostProcessPass } from "./PostProcessPass.js";
-
 import { PostProcessingComposer } from "./PostProcessingComposer.js";
-
 import { ProgressiveBloomPass } from "./ProgressiveBloomPass.js";
-
 import { SSGIPass } from "./SSGIPass.js";
-
 import { SSAOPass } from "./SSAOPass.js";
-
 import { SSRPass } from "./SSRPass.js";
-
 import { TAAPass } from "./TAAPass.js";
-
 import { VignettePass } from "./VignettePass.js";
-
 import { WebGPUBloomPass } from "./WebGPUBloomPass.js";
-
 import { WebGPUColorGradePass, WebGPUDepthOfFieldPass, WebGPUMotionBlurPass, WebGPUVignettePass } from "./faoxomwgslpasses.js";
-
 import { WebGPUFXAAPass } from "./WebGPUFXAAPass.js";
-
 import { WebGPUPostProcessPass } from "./WebGPUPostProcessPass.js";
-
 import { WebGPUPostProcessingComposer } from "./WebGPUPostProcessingComposer.js";
-
 import { WebGPUToneMappingPass } from "./WebGPUToneMappingPass.js";
 
 const passes = {
