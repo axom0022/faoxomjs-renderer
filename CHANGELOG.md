@@ -1,5 +1,27 @@
 # Changelog
 
+## v13.0.0
+
+FaoxomJS Renderer 13 makes the lightweight dynamically loaded renderer facade the package default.
+
+### Changed
+
+- `faoxomjs-renderer` now exports only `FaoxomRenderer`, `RendererPluginRegistry`, and `defineRendererPlugin`.
+- WebGL and WebGPU implementations remain dynamically unloaded until backend selection.
+- The default root is permanently certified below 20 ms cold import and 3 kB initial gzip.
+
+### Compatibility migration
+
+The comprehensive v12 root remains available through additive compatibility entries:
+
+```js
+import * as Renderer from "faoxomjs-renderer/full";
+// or
+import * as Renderer from "faoxomjs-renderer/legacy";
+```
+
+Direct renderer module, namespace, integration, React, assets, and quality entries remain available.
+
 ## v12.3.0
 
 FaoxomJS Renderer 12.3 synchronizes the standalone renderer with FaoxomJS 12.3.0.

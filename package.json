@@ -1,7 +1,7 @@
 {
   "name": "faoxomjs-renderer",
-  "version": "12.3.0",
-  "description": "Standalone rendering library for FaoxomJS",
+  "version": "13.0.0",
+  "description": "Lightweight, dynamically loaded WebGL and WebGPU renderer for FaoxomJS",
   "type": "module",
   "main": "./faoxomrenderer.js",
   "module": "./faoxomrenderer.js",
@@ -12,7 +12,7 @@
   ],
   "exports": {
     ".": {
-      "types": "./types/index.d.ts",
+      "types": "./types/facade.d.ts",
       "import": "./faoxomrenderer.js",
       "default": "./faoxomrenderer.js"
     },
@@ -52,7 +52,7 @@
       "default": "./src/renderers/*.js"
     },
     "./faoxomrenderer": {
-      "types": "./types/index.d.ts",
+      "types": "./types/facade.d.ts",
       "import": "./faoxomrenderer.js",
       "default": "./faoxomrenderer.js"
     },
@@ -60,11 +60,22 @@
       "types": "./types/facade.d.ts",
       "import": "./facade.js",
       "default": "./facade.js"
+    },
+    "./full": {
+      "types": "./types/index.d.ts",
+      "import": "./full.js",
+      "default": "./full.js"
+    },
+    "./legacy": {
+      "types": "./types/index.d.ts",
+      "import": "./full.js",
+      "default": "./full.js"
     }
   },
   "files": [
     "faoxomrenderer.js",
     "facade.js",
+    "full.js",
     "namespace.js",
     "namespace-full.js",
     "src/renderers",
@@ -85,17 +96,19 @@
   "publishConfig": {
     "access": "public"
   },
-  "types": "./types/index.d.ts",
+  "types": "./types/facade.d.ts",
   "scripts": {
     "types:check": "tsc -p tsconfig.json",
     "package:check": "npm pack --dry-run",
     "source:verify": "node scripts/verify-engine-mirror.mjs",
     "validate:advanced": "node scripts/validate-advanced-foundations.mjs",
     "validate:facade": "node scripts/validate-facade.mjs",
-    "test": "npm run types:check && npm run source:verify -- ../faoxom-maturity-work/engine && npm run validate:advanced && npm run validate:facade && npm run package:check"
+    "test": "npm run types:check && npm run source:verify -- ../faoxom-maturity-work/engine && npm run validate:advanced && npm run validate:facade && npm run validate:root && npm run package:check",
+    "validate:root": "node scripts/validate-root-lightweight.mjs"
   },
   "devDependencies": {
-    "typescript": "^5.9.3",
-    "faoxomjs": "^12.3.0"
+    "esbuild": "^0.25.12",
+    "faoxomjs": "^12.3.0",
+    "typescript": "^5.9.3"
   }
 }
