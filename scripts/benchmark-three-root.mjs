@@ -2,13 +2,13 @@ import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 
 const samples = Math.max(11, Number(process.env.FAOXOM_BENCH_SAMPLES || 41) | 1);
-const [ rendererAPI, threeAPI ] = await Promise.all([ import(new URL("../dist/faoxomrenderer.js", import.meta.url)), import("three") ]);
+const [ rendererAPI, threeAPI ] = await Promise.all([ import("faoxomjs-renderer"), import("three") ]);
 assert.equal(typeof rendererAPI.WebGLRenderer, "function", "Renderer root must synchronously expose WebGLRenderer");
 assert.equal(typeof threeAPI.WebGLRenderer, "function", "Three.js root must synchronously expose WebGLRenderer");
 const threePackage = JSON.parse(await (await import("node:fs/promises")).readFile(new URL("../node_modules/three/package.json", import.meta.url), "utf8"));
 assert.equal(threePackage.version, "0.188.0", "comparison baseline must remain pinned");
 const targets = {
-  renderer: new URL("../dist/faoxomrenderer.js", import.meta.url).href,
+  renderer: "faoxomjs-renderer",
   three: "three"
 };
 const results = { renderer: [], three: [] };
