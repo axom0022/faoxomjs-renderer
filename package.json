@@ -1,90 +1,90 @@
 {
   "name": "faoxomjs-renderer",
-  "version": "13.0.0",
-  "description": "Lightweight, dynamically loaded WebGL and WebGPU renderer for FaoxomJS",
+  "version": "14.0.0",
+  "description": "Broad, optimized WebGL and WebGPU rendering library for FaoxomJS",
   "type": "module",
-  "main": "./faoxomrenderer.js",
-  "module": "./faoxomrenderer.js",
-  "unpkg": "./faoxomrenderer.js",
-  "jsdelivr": "./faoxomrenderer.js",
+  "main": "./dist/faoxomrenderer.js",
+  "module": "./dist/faoxomrenderer.js",
+  "unpkg": "./dist/faoxomrenderer.js",
+  "jsdelivr": "./dist/faoxomrenderer.js",
   "sideEffects": [
-    "./namespace.js"
+    "./namespace.js",
+    "./namespace-full.js",
+    "./dist/namespace.js",
+    "./dist/namespace-full.js"
   ],
   "exports": {
     ".": {
-      "types": "./types/facade.d.ts",
-      "import": "./faoxomrenderer.js",
-      "default": "./faoxomrenderer.js"
+      "types": "./types/index.d.ts",
+      "browser": "./faoxomrenderer.js",
+      "import": "./dist/faoxomrenderer.js",
+      "default": "./dist/faoxomrenderer.js"
     },
     "./namespace": {
       "types": "./types/namespace.d.ts",
-      "import": "./namespace.js",
-      "default": "./namespace.js"
+      "browser": "./namespace.js",
+      "import": "./dist/namespace.js",
+      "default": "./dist/namespace.js"
     },
     "./namespace/full": {
       "types": "./types/namespace-full.d.ts",
-      "import": "./namespace-full.js",
-      "default": "./namespace-full.js"
+      "browser": "./namespace-full.js",
+      "import": "./dist/namespace-full.js",
+      "default": "./dist/namespace-full.js"
     },
     "./integrations": {
       "types": "./types/integrations/index.d.ts",
-      "import": "./src/integrations/index.js",
-      "default": "./src/integrations/index.js"
+      "browser": "./src/integrations/index.js",
+      "import": "./dist/integrations/index.js",
+      "default": "./dist/integrations/index.js"
     },
     "./react": {
       "types": "./types/integrations/React.d.ts",
-      "import": "./src/integrations/React.js",
-      "default": "./src/integrations/React.js"
+      "browser": "./src/integrations/React.js",
+      "import": "./dist/integrations/React.js",
+      "default": "./dist/integrations/React.js"
     },
     "./assets": {
       "types": "./types/integrations/AssetPipeline.d.ts",
-      "import": "./src/integrations/AssetPipeline.js",
-      "default": "./src/integrations/AssetPipeline.js"
+      "browser": "./src/integrations/AssetPipeline.js",
+      "import": "./dist/integrations/AssetPipeline.js",
+      "default": "./dist/integrations/AssetPipeline.js"
     },
     "./quality": {
       "types": "./types/integrations/RuntimeQuality.d.ts",
-      "import": "./src/integrations/RuntimeQuality.js",
-      "default": "./src/integrations/RuntimeQuality.js"
-    },
-    "./*": {
-      "types": "./types/renderers/*.d.ts",
-      "import": "./src/renderers/*.js",
-      "default": "./src/renderers/*.js"
+      "browser": "./src/integrations/RuntimeQuality.js",
+      "import": "./dist/integrations/RuntimeQuality.js",
+      "default": "./dist/integrations/RuntimeQuality.js"
     },
     "./faoxomrenderer": {
-      "types": "./types/facade.d.ts",
-      "import": "./faoxomrenderer.js",
-      "default": "./faoxomrenderer.js"
-    },
-    "./facade": {
-      "types": "./types/facade.d.ts",
-      "import": "./facade.js",
-      "default": "./facade.js"
-    },
-    "./full": {
       "types": "./types/index.d.ts",
-      "import": "./full.js",
-      "default": "./full.js"
+      "browser": "./faoxomrenderer.js",
+      "import": "./dist/faoxomrenderer.js",
+      "default": "./dist/faoxomrenderer.js"
     },
-    "./legacy": {
-      "types": "./types/index.d.ts",
-      "import": "./full.js",
-      "default": "./full.js"
+    "./legacy": null,
+    "./facade": null,
+    "./full": null,
+    "./*": {
+      "types": "./types/renderers/*.d.ts",
+      "browser": "./src/renderers/*.js",
+      "import": "./dist/renderers/*.js",
+      "default": "./dist/renderers/*.js"
     }
   },
   "files": [
     "faoxomrenderer.js",
-    "facade.js",
-    "full.js",
     "namespace.js",
     "namespace-full.js",
-    "src/renderers",
-    "src/integrations",
+    "src",
+    "dist",
     "types",
-    "LICENSE"
+    "LICENSE",
+    "README.md",
+    "CHANGELOG.md"
   ],
   "peerDependencies": {
-    "faoxomjs": "^12.3.0"
+    "faoxomjs": "^12.8.0"
   },
   "engines": {
     "node": ">=18"
@@ -96,19 +96,22 @@
   "publishConfig": {
     "access": "public"
   },
-  "types": "./types/facade.d.ts",
+  "types": "./types/index.d.ts",
   "scripts": {
     "types:check": "tsc -p tsconfig.json",
     "package:check": "npm pack --dry-run",
     "source:verify": "node scripts/verify-engine-mirror.mjs",
     "validate:advanced": "node scripts/validate-advanced-foundations.mjs",
-    "validate:facade": "node scripts/validate-facade.mjs",
-    "test": "npm run types:check && npm run source:verify -- ../faoxom-maturity-work/engine && npm run validate:advanced && npm run validate:facade && npm run validate:root && npm run package:check",
-    "validate:root": "node scripts/validate-root-lightweight.mjs"
+    "pretest": "npm run build:optimized",
+    "test": "npm run types:check && npm run source:verify -- ../engine && npm run validate:advanced && npm run validate:root && npm run validate:packed && npm run package:check",
+    "validate:root": "node scripts/validate-root-broad.mjs",
+    "build:optimized": "node scripts/build-optimized-entries.mjs",
+    "prepack": "npm run build:optimized",
+    "validate:packed": "node scripts/validate-packed-install.mjs"
   },
   "devDependencies": {
     "esbuild": "^0.25.12",
-    "faoxomjs": "^12.3.0",
+    "faoxomjs": "^12.8.0",
     "typescript": "^5.9.3"
   }
 }

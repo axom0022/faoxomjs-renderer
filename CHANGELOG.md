@@ -1,5 +1,29 @@
 # Changelog
 
+## v14.0.0
+
+FaoxomJS Renderer 14 restores the package root as the canonical comprehensive renderer API and optimizes the package as a shared module graph.
+
+### Breaking changes
+
+- `faoxomjs-renderer` now exposes the broad FaoxomJS engine, renderer, and integration surface instead of the three-export v13 facade.
+- Removed the `faoxomjs-renderer/legacy`, `/facade`, and `/full` entries. The comprehensive API belongs at the normal package root.
+- Requires `faoxomjs ^12.8.0`.
+
+### Added and improved
+
+- Canonical namespace usage: `import * as FaoxomJSRenderer from "faoxomjs-renderer"`.
+- Optimized ESM output with shared chunks for the root, namespaces, integrations, React, assets, quality, and direct renderer entries.
+- Browser-aware source conditions keep focused direct imports tree-shakable, while Node and default imports use preoptimized output.
+- Permanent validation for source/build export parity, broad-root coverage, removed entries, focused browser bundling, and constructor identity.
+- Synchronized all 196 standalone renderer source bodies with FaoxomJS 12.8.0.
+
+### Identity and compatibility
+
+- Root and direct renderer imports share renderer constructors.
+- Root engine constructors remain identical to constructors imported from `faoxomjs`.
+- Direct renderer modules, namespace entries, integrations, React, assets, and quality entries remain available.
+
 ## v13.0.0
 
 FaoxomJS Renderer 13 makes the lightweight dynamically loaded renderer facade the package default.

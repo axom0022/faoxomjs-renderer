@@ -1,1 +1,12 @@
-export { FaoxomRenderer, RendererPluginRegistry, defineRendererPlugin } from "./src/renderers/FaoxomRenderer.js";
+export * from "faoxomjs";
+export * from "./src/renderers/index.js";
+export * from "./src/integrations/index.js";
+export { WebGLRenderer } from "./src/renderers/WebGLRenderer.js";
+export { WebGPURenderer } from "./src/renderers/WebGPURenderer.js";
+export { WebGLRenderTarget } from "./src/renderers/WebGLRenderTarget.js";
+export { AdaptiveRendererRuntime, installAdaptiveRendererRuntime } from "./src/renderers/AdaptiveRendererRuntime.js";
+export { DirtyFrameScheduler, installDirtyFrameScheduler } from "./src/renderers/DirtyFrameScheduler.js";
+export { PerceptualAccessibilityFilter, perceptualmatrices } from "./src/renderers/PerceptualAccessibilityFilter.js";
+export { SafeGPUResourceRegistry } from "./src/renderers/SafeGPUResourceRegistry.js";
+export { StaticMegaBuffer } from "./src/renderers/StaticMegaBuffer.js";
+export { WorldSubmissionExecutor } from "./src/renderers/WorldSubmissionExecutor.js";
