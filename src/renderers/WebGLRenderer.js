@@ -599,22 +599,22 @@ class WebGLRenderer {
             zaugd.uniform1i(zauga, zaugf);
             return;
         }
-        if (zaugb instanceof Matrix4) zaugd.uniformMatrix4fv(zauga, false, zaugb.elements); else if (zaugb instanceof Matrix3) zaugd.uniformMatrix3fv(zauga, false, zaugb.elements); else if (zaugb instanceof Vector2) zaugd.uniform2f(zauga, zaugb.x, zaugb.y); else if (zaugb instanceof Vector3) zaugd.uniform3f(zauga, zaugb.x, zaugb.y, zaugb.z); else if (zaugb instanceof Vector4) zaugd.uniform4f(zauga, zaugb.x, zaugb.y, zaugb.z, zaugb.w); else if (zaugb instanceof Color) zaugd.uniform3f(zauga, zaugb.r, zaugb.g, zaugb.b); else if (typeof zaugb === "boolean") zaugd.uniform1i(zauga, zaugb ? 1 : 0); else if (typeof zaugb === "number") zaugd.uniform1f(zauga, zaugb); else if (Array.isArray(zaugb) || ArrayBuffer.isView(zaugb)) {
+        if (zaugb instanceof Matrix4 || zaugb && (zaugb.isMatrix4 || zaugb.elements && zaugb.elements.length === 16)) zaugd.uniformMatrix4fv(zauga, false, zaugb.elements); else if (zaugb instanceof Matrix3 || zaugb && (zaugb.isMatrix3 || zaugb.elements && zaugb.elements.length === 9)) zaugd.uniformMatrix3fv(zauga, false, zaugb.elements); else if (zaugb instanceof Vector4 || zaugb && zaugb.x !== undefined && zaugb.y !== undefined && zaugb.z !== undefined && zaugb.w !== undefined) zaugd.uniform4f(zauga, zaugb.x, zaugb.y, zaugb.z, zaugb.w); else if (zaugb instanceof Vector3 || zaugb && zaugb.x !== undefined && zaugb.y !== undefined && zaugb.z !== undefined) zaugd.uniform3f(zauga, zaugb.x, zaugb.y, zaugb.z); else if (zaugb instanceof Vector2 || zaugb && zaugb.x !== undefined && zaugb.y !== undefined) zaugd.uniform2f(zauga, zaugb.x, zaugb.y); else if (zaugb instanceof Color || zaugb && zaugb.r !== undefined && zaugb.g !== undefined && zaugb.b !== undefined) zaugd.uniform3f(zauga, zaugb.r, zaugb.g, zaugb.b); else if (typeof zaugb === "boolean") zaugd.uniform1i(zauga, zaugb ? 1 : 0); else if (typeof zaugb === "number") zaugd.uniform1f(zauga, zaugb); else if (Array.isArray(zaugb) || ArrayBuffer.isView(zaugb)) {
             if (!zaugb.length) return;
             var zaugh, zaugi, zaugj;
-            if (zaugb[0] instanceof Matrix4) {
+            if (zaugb[0] instanceof Matrix4 || zaugb[0] && (zaugb[0].isMatrix4 || zaugb[0].elements && zaugb[0].elements.length === 16)) {
                 zaugh = this.uniformScratch("matrix4", zaugb.length * 16);
                 for (zaugi = 0; zaugi < zaugb.length; zaugi++) zaugh.set(zaugb[zaugi].elements, zaugi * 16);
                 zaugd.uniformMatrix4fv(zauga, false, zaugh);
-            } else if (zaugb[0] instanceof Matrix3) {
+            } else if (zaugb[0] instanceof Matrix3 || zaugb[0] && (zaugb[0].isMatrix3 || zaugb[0].elements && zaugb[0].elements.length === 9)) {
                 zaugh = this.uniformScratch("matrix3", zaugb.length * 9);
                 for (zaugi = 0; zaugi < zaugb.length; zaugi++) zaugh.set(zaugb[zaugi].elements, zaugi * 9);
                 zaugd.uniformMatrix3fv(zauga, false, zaugh);
-            } else if (zaugb[0] instanceof Vector3 || zaugb[0] instanceof Color) {
+            } else if (zaugb[0] instanceof Vector3 || zaugb[0] instanceof Color || zaugb[0] && (zaugb[0].z !== undefined || zaugb[0].b !== undefined)) {
                 zaugh = this.uniformScratch("vector3", zaugb.length * 3);
                 for (zaugi = 0; zaugi < zaugb.length; zaugi++) { zaugj = zaugb[zaugi]; zaugh[zaugi * 3] = zaugj.x !== undefined ? zaugj.x : zaugj.r; zaugh[zaugi * 3 + 1] = zaugj.y !== undefined ? zaugj.y : zaugj.g; zaugh[zaugi * 3 + 2] = zaugj.z !== undefined ? zaugj.z : zaugj.b; }
                 zaugd.uniform3fv(zauga, zaugh);
-            } else if (zaugb[0] instanceof Vector4) {
+            } else if (zaugb[0] instanceof Vector4 || zaugb[0] && zaugb[0].w !== undefined) {
                 zaugh = this.uniformScratch("vector4", zaugb.length * 4);
                 for (zaugi = 0; zaugi < zaugb.length; zaugi++) { zaugj = zaugb[zaugi]; zaugh[zaugi * 4] = zaugj.x; zaugh[zaugi * 4 + 1] = zaugj.y; zaugh[zaugi * 4 + 2] = zaugj.z; zaugh[zaugi * 4 + 3] = zaugj.w; }
                 zaugd.uniform4fv(zauga, zaugh);

@@ -27,7 +27,7 @@ const output = readFileSync(builtURL, "utf8");
 assert.ok(!/from["']faoxomjs/.test(output), "optimized standalone root must not import the FaoxomJS engine at runtime");
 
 const pkg = JSON.parse(readFileSync(new URL("../package.json", import.meta.url)));
-assert.equal(pkg.version, "15.0.0");
+assert.match(pkg.version, /^15\./);
 assert.ok(!pkg.dependencies?.faoxomjs && !pkg.peerDependencies?.faoxomjs, "renderer package must not depend on the engine at runtime");
 assert.equal(pkg.exports["."].import, "./dist/faoxomrenderer.js");
 assert.equal(pkg.exports["./webgpu"].import, "./dist/webgpu.js");

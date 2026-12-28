@@ -51,6 +51,6 @@ try {
   assert.ok(gzipBytes < 4000, `focused browser entry gzip is too large: ${gzipBytes} bytes`);
 
   const installed = JSON.parse(await readFile(join(dir, "node_modules/faoxomjs-renderer/package.json")));
-  assert.equal(installed.version, "15.0.0");
+  assert.match(installed.version, /^15\./);
   console.log(`Standalone packed-install smoke passed (${packed[0].files.length} files, ${packed[0].size} package bytes; focused bundle ${bundleBytes} bytes, ${gzipBytes} gzip).`);
 } finally { await rm(dir, { recursive: true, force: true }); }

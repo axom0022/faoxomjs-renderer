@@ -1,6 +1,6 @@
 {
   "name": "faoxomjs-renderer",
-  "version": "15.0.0",
+  "version": "15.0.1",
   "description": "Fast standalone WebGL and WebGPU renderer; canonical rendering source for FaoxomJS",
   "type": "module",
   "main": "./dist/faoxomrenderer.js",

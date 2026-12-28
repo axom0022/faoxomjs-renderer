@@ -1,5 +1,10 @@
 # Changelog
 
+## v15.0.1
+
+- Added structural uniform recognition for engine-consumed matrices, vectors, and colors while preserving native typed-array uploads and scratch reuse.
+- Preserved renderer interoperability when FaoxomJS re-exports canonical Renderer constructors but engine-internal systems provide structurally compatible objects.
+
 ## v15.0.0
 
 Renderer 15 corrects the package boundary: `faoxomjs-renderer` is now the standalone canonical renderer, while `faoxomjs` remains the complete engine and consumes the certified renderer implementation.
