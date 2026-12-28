@@ -1,6 +1,6 @@
 {
   "name": "faoxomjs-renderer",
-  "version": "15.0.1",
+  "version": "15.1.0",
   "description": "Fast standalone WebGL and WebGPU renderer; canonical rendering source for FaoxomJS",
   "type": "module",
   "main": "./dist/faoxomrenderer.js",
@@ -87,12 +87,13 @@
     "source:verify": "node scripts/verify-engine-consumer.mjs",
     "validate:advanced": "node scripts/validate-advanced-foundations.mjs",
     "pretest": "npm run build:optimized",
-    "test": "npm run types:check && npm run source:verify -- ../engine && npm run validate:advanced && npm run validate:root && npm run benchmark:three && npm run validate:packed && npm run package:check",
+    "test": "npm run types:check && npm run source:verify -- ../engine && npm run validate:advanced && npm run validate:root && npm run benchmark:three && npm run benchmark:bundles && npm run validate:packed && npm run package:check",
     "validate:root": "node scripts/validate-root-focused.mjs",
     "build:optimized": "node scripts/build-optimized-entries.mjs",
     "prepack": "npm run build:optimized",
     "validate:packed": "node scripts/validate-packed-install.mjs",
-    "benchmark:three": "node scripts/benchmark-three-root.mjs"
+    "benchmark:three": "node scripts/benchmark-three-root.mjs",
+    "benchmark:bundles": "node scripts/benchmark-three-bundles.mjs"
   },
   "devDependencies": {
     "esbuild": "^0.25.12",

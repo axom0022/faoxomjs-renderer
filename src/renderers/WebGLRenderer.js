@@ -3,7 +3,7 @@ import { ACESFilmicToneMapping, AdditiveBlending, BackSide, DoubleSide, FrontSid
 import { faoxomfrustumvisible } from "faoxomjs";
 import { Light } from "faoxomjs";
 import { LTCLookup } from "faoxomjs";
-import { BlenderFidelityProfile } from "faoxomjs";
+import { BlenderFidelityProfile } from "./BlenderFidelityProfile.js";
 import { BasicMaterial, LineBasicMaterial, LineMaterial, Material, PointsMaterial, ShaderMaterial } from "faoxomjs";
 import { Color, Matrix3, Matrix4, Vector2, Vector3, Vector4, faoxomclamp, faoxomvalue } from "faoxomjs";
 import { InstancedMesh, LOD, Line, LineLoop, LineSegments, Mesh, Points, Sprite } from "faoxomjs";

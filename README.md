@@ -78,6 +78,8 @@ npm test
 
 The permanent release suite compares equivalent package-root imports in fresh alternating Node processes. Renderer must beat the pinned Three.js baseline for observed minimum, median and maximum cold-import time. It also verifies standalone installation, focused root behavior, TypeScript declarations, advanced rendering behavior and the FaoxomJS source consumer.
 
+The browser-bundle gate compares the same esbuild configuration for both packages. Renderer must produce smaller gzip bundles for WebGL-only, minimal-scene and namespace usage. A Vector3-only result is also reported transparently as an informational diagnostic; it is not claimed as a Renderer win.
+
 Timings are local headless startup measurements, not GPU frame-rate or physical-device claims.
 
 ## Breaking migration from v14

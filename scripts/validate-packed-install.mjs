@@ -16,6 +16,8 @@ const run = (command, args, cwd = repo) => {
 try {
   const packed = JSON.parse(run("npm", [ "pack", "--ignore-scripts", "--json", "--pack-destination", dir ]));
   assert.equal(packed.length, 1);
+  assert.ok(packed[0].size <= 1500000, `package archive exceeds 1.5 MB budget: ${packed[0].size}`);
+  assert.ok(packed[0].unpackedSize <= 4800000, `unpacked package exceeds 4.8 MB budget: ${packed[0].unpackedSize}`);
   const archive = join(dir, packed[0].filename);
   const names = new Set(packed[0].files.map(file => file.path));
   for (const required of [ "package.json", "README.md", "dist/faoxomrenderer.js", "dist/webgpu.js", "types/index.d.ts" ]) assert.ok(names.has(required), `packed package is missing ${required}`);

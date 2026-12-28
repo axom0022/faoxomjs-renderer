@@ -1,5 +1,13 @@
 # Changelog
 
+## v15.1.0
+
+- Reduced the optimized renderer root from roughly 674 kB gzip to under 100 kB gzip by replacing the broad engine build bridge with a focused direct-module bridge and isolating lazy renderer backends.
+- Reduced the certified local 41-process median cold import from roughly 45 ms to roughly 14 ms while retaining the practical synchronous 52-export root.
+- Added permanent raw/gzip root budgets, absolute startup budgets, and fair browser-bundle comparisons against Three.js 0.188.0 for WebGL, a minimal scene, and namespace usage. The Vector3-only measurement remains reported as an informational diagnostic rather than a passing claim.
+- Added packed/unpacked package-footprint budgets and expanded constructor-identity gates to WebGL render targets and WebGPU direct imports.
+- Moved `BlenderFidelityProfile` into the canonical Renderer source boundary so the root no longer traverses an unrelated engine renderer barrel.
+
 ## v15.0.1
 
 - Added structural uniform recognition for engine-consumed matrices, vectors, and colors while preserving native typed-array uploads and scratch reuse.

@@ -1,11 +1,21 @@
 import { build } from "esbuild";
 import { readdir, rm, writeFile } from "node:fs/promises";
+import { resolve } from "node:path";
+
+const deferFacadeBackends = {
+  name: "defer-facade-backends",
+  setup(build) {
+    build.onResolve({ filter: /^\.\/WebGLRenderer\.js$/ }, args => args.kind === "dynamic-import" ? { path: "faoxomjs-renderer", external: true } : undefined);
+    build.onResolve({ filter: /^\.\/WebGPURenderer\.js$/ }, args => args.kind === "dynamic-import" ? { path: "faoxomjs-renderer/webgpu", external: true } : undefined);
+  }
+};
 
 const common = {
   bundle: true,
   format: "esm",
   platform: "neutral",
   target: "es2020",
+  alias: { faoxomjs: resolve("scripts/renderer-runtime-bridge.js") },
   minify: true,
   external: [ "react", "react/*", "node:*" ],
   logLevel: "info"
@@ -19,7 +29,8 @@ await rm("dist", { recursive: true, force: true });
 await build({
   ...common,
   entryPoints: [ "renderer-root.js" ],
-  outfile: "dist/faoxomrenderer.js"
+  outfile: "dist/faoxomrenderer.js",
+  plugins: [ deferFacadeBackends ]
 });
 
 // WebGPU is a focused entry, matching the separation used by modern renderer
@@ -44,5 +55,6 @@ await build({
 
 // These shims guarantee constructor identity with the canonical package roots.
 await writeFile("dist/renderers/WebGLRenderer.js", "export { WebGLRenderer } from \"../faoxomrenderer.js\";\n");
+await writeFile("dist/renderers/WebGLRenderTarget.js", "export { WebGLRenderTarget } from \"../faoxomrenderer.js\";\n");
 await writeFile("dist/renderers/WebGPURenderer.js", "export { WebGPURenderer } from \"../webgpu.js\";\n");
 await writeFile("dist/namespace.js", "import * as Renderer from \"./faoxomrenderer.js\"; export * from \"./faoxomrenderer.js\"; export default Renderer;\n");

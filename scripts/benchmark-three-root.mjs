@@ -47,3 +47,6 @@ console.log(JSON.stringify(report, null, 2));
 for (const metric of [ "minimumMs", "medianMs", "maximumMs" ]) {
   assert.ok(report.renderer[metric] < report.three[metric], `Renderer ${metric} (${report.renderer[metric]}) must beat Three.js (${report.three[metric]})`);
 }
+assert.ok(report.renderer.minimumMs < 25, `Renderer minimum exceeds 25 ms startup budget: ${report.renderer.minimumMs}`);
+assert.ok(report.renderer.medianMs < 30, `Renderer median exceeds 30 ms startup budget: ${report.renderer.medianMs}`);
+assert.ok(report.renderer.maximumMs < 75, `Renderer maximum exceeds 75 ms startup budget: ${report.renderer.maximumMs}`);
