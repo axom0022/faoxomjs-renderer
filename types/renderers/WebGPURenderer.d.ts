@@ -162,7 +162,7 @@ export class WebGPURenderer {
     setPixelRatio(pixelRatio: number): this;
     invalidateGpuState(): this;
 }
-import { Matrix4 } from "faoxomjs";
+import { Matrix4 } from "../runtime/index.js";
 import { WebGPUResourceManager } from "./WebGPUResourceManager.js";
 import { AdvancedLightingPipeline } from "./AdvancedLightingPipeline.js";
 import { AdvancedLightingQualityController } from "./AdvancedLightingQualityController.js";

@@ -21,4 +21,4 @@ export class OutlineRenderer {
     invalidate(geometry: any): this;
     dispose(): this;
 }
-import { Scene } from "faoxomjs";
+import { Scene } from "../runtime/index.js";

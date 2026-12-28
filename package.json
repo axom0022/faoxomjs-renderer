@@ -1,64 +1,56 @@
 {
   "name": "faoxomjs-renderer",
-  "version": "14.0.0",
-  "description": "Broad, optimized WebGL and WebGPU rendering library for FaoxomJS",
+  "version": "15.0.0",
+  "description": "Fast standalone WebGL and WebGPU renderer; canonical rendering source for FaoxomJS",
   "type": "module",
   "main": "./dist/faoxomrenderer.js",
   "module": "./dist/faoxomrenderer.js",
   "unpkg": "./dist/faoxomrenderer.js",
   "jsdelivr": "./dist/faoxomrenderer.js",
-  "sideEffects": [
-    "./namespace.js",
-    "./namespace-full.js",
-    "./dist/namespace.js",
-    "./dist/namespace-full.js"
-  ],
+  "sideEffects": false,
   "exports": {
     ".": {
       "types": "./types/index.d.ts",
-      "browser": "./faoxomrenderer.js",
       "import": "./dist/faoxomrenderer.js",
       "default": "./dist/faoxomrenderer.js"
     },
     "./namespace": {
       "types": "./types/namespace.d.ts",
-      "browser": "./namespace.js",
       "import": "./dist/namespace.js",
       "default": "./dist/namespace.js"
     },
-    "./namespace/full": {
-      "types": "./types/namespace-full.d.ts",
-      "browser": "./namespace-full.js",
-      "import": "./dist/namespace-full.js",
-      "default": "./dist/namespace-full.js"
+    "./webgpu": {
+      "types": "./types/webgpu.d.ts",
+      "import": "./dist/webgpu.js",
+      "default": "./dist/webgpu.js"
+    },
+    "./postprocessing": {
+      "types": "./types/postprocessing.d.ts",
+      "import": "./dist/postprocessing.js",
+      "default": "./dist/postprocessing.js"
     },
     "./integrations": {
       "types": "./types/integrations/index.d.ts",
-      "browser": "./src/integrations/index.js",
       "import": "./dist/integrations/index.js",
       "default": "./dist/integrations/index.js"
     },
     "./react": {
       "types": "./types/integrations/React.d.ts",
-      "browser": "./src/integrations/React.js",
       "import": "./dist/integrations/React.js",
       "default": "./dist/integrations/React.js"
     },
     "./assets": {
       "types": "./types/integrations/AssetPipeline.d.ts",
-      "browser": "./src/integrations/AssetPipeline.js",
       "import": "./dist/integrations/AssetPipeline.js",
       "default": "./dist/integrations/AssetPipeline.js"
     },
     "./quality": {
       "types": "./types/integrations/RuntimeQuality.d.ts",
-      "browser": "./src/integrations/RuntimeQuality.js",
       "import": "./dist/integrations/RuntimeQuality.js",
       "default": "./dist/integrations/RuntimeQuality.js"
     },
     "./faoxomrenderer": {
       "types": "./types/index.d.ts",
-      "browser": "./faoxomrenderer.js",
       "import": "./dist/faoxomrenderer.js",
       "default": "./dist/faoxomrenderer.js"
     },
@@ -67,25 +59,17 @@
     "./full": null,
     "./*": {
       "types": "./types/renderers/*.d.ts",
-      "browser": "./src/renderers/*.js",
       "import": "./dist/renderers/*.js",
       "default": "./dist/renderers/*.js"
     }
   },
   "files": [
-    "faoxomrenderer.js",
-    "namespace.js",
-    "namespace-full.js",
-    "src",
     "dist",
     "types",
     "LICENSE",
     "README.md",
     "CHANGELOG.md"
   ],
-  "peerDependencies": {
-    "faoxomjs": "^12.8.0"
-  },
   "engines": {
     "node": ">=18"
   },
@@ -100,18 +84,20 @@
   "scripts": {
     "types:check": "tsc -p tsconfig.json",
     "package:check": "npm pack --dry-run",
-    "source:verify": "node scripts/verify-engine-mirror.mjs",
+    "source:verify": "node scripts/verify-engine-consumer.mjs",
     "validate:advanced": "node scripts/validate-advanced-foundations.mjs",
     "pretest": "npm run build:optimized",
-    "test": "npm run types:check && npm run source:verify -- ../engine && npm run validate:advanced && npm run validate:root && npm run validate:packed && npm run package:check",
-    "validate:root": "node scripts/validate-root-broad.mjs",
+    "test": "npm run types:check && npm run source:verify -- ../engine && npm run validate:advanced && npm run validate:root && npm run benchmark:three && npm run validate:packed && npm run package:check",
+    "validate:root": "node scripts/validate-root-focused.mjs",
     "build:optimized": "node scripts/build-optimized-entries.mjs",
     "prepack": "npm run build:optimized",
-    "validate:packed": "node scripts/validate-packed-install.mjs"
+    "validate:packed": "node scripts/validate-packed-install.mjs",
+    "benchmark:three": "node scripts/benchmark-three-root.mjs"
   },
   "devDependencies": {
     "esbuild": "^0.25.12",
-    "faoxomjs": "^12.8.0",
-    "typescript": "^5.9.3"
+    "faoxomjs": "12.8.0",
+    "typescript": "^5.9.3",
+    "three": "0.188.0"
   }
 }

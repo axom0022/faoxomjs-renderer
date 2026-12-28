@@ -1,4 +1,4 @@
-import type { Object3D, LoadingManager } from "faoxomjs";
+import type { Object3D, LoadingManager } from "../runtime/index.js";
 
 export interface SceneOptimizationOptions {
   deduplicateGeometry?: boolean;

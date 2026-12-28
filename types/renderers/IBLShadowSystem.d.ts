@@ -43,5 +43,5 @@ export class IBLShadowSystem {
     dispose(): this;
 }
 export function fibonacciDirections(count: any): Vector3[];
-import { Vector3 } from "faoxomjs";
-import { Raycaster } from "faoxomjs";
+import { Vector3 } from "../runtime/index.js";
+import { Raycaster } from "../runtime/index.js";

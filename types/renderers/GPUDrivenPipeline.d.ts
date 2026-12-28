@@ -70,4 +70,4 @@ export class GPUDrivenPipeline {
 }
 import { HiZBuffer } from "./HiZBuffer.js";
 import { HiZOcclusion } from "./HiZOcclusion.js";
-import { Matrix4 } from "faoxomjs";
+import { Matrix4 } from "../runtime/index.js";

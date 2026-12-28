@@ -188,8 +188,8 @@ export class WebGLRenderer {
     dispose(): void;
     enableBlenderFidelity(zauga: any): any;
 }
-import { Color } from "faoxomjs";
+import { Color } from "../runtime/index.js";
 import { OcclusionCuller } from "./OcclusionCuller.js";
 import { WebGLRenderTarget } from "./WebGLRenderTarget.js";
-import { Matrix4 } from "faoxomjs";
-import { Matrix3 } from "faoxomjs";
+import { Matrix4 } from "../runtime/index.js";
+import { Matrix3 } from "../runtime/index.js";

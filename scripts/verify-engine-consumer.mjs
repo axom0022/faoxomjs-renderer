@@ -6,11 +6,11 @@ const stripImports = source => source.replace(/^\s*import\s+[^;]+;\s*$/gm, "").r
 const names = (await readdir(resolve(rendererRoot, "src/renderers"))).filter(name => name.endsWith(".js") && name !== "index.js").sort();
 const mismatches = [];
 for (const name of names) {
-  const canonical = stripImports(await readFile(resolve(rendererRoot, "src/renderers", name), "utf8"));
-  const compatibility = stripImports(await readFile(resolve(engineRoot, "src/renderers", name), "utf8"));
-  if (canonical !== compatibility) mismatches.push(name);
+  const canonicalRenderer = stripImports(await readFile(resolve(rendererRoot, "src/renderers", name), "utf8"));
+  const engineConsumer = stripImports(await readFile(resolve(engineRoot, "src/renderers", name), "utf8"));
+  if (canonicalRenderer !== engineConsumer) mismatches.push(name);
 }
 if (mismatches.length) {
-  console.error(`Standalone renderer source bodies differ from the FaoxomJS engine renderer: ${mismatches.join(", ")}`);
+  console.error(`FaoxomJS does not contain the canonical Renderer source bodies: ${mismatches.join(", ")}`);
   process.exitCode = 1;
-} else console.log(`Verified ${names.length} standalone renderer source bodies against FaoxomJS.`);
+} else console.log(`Verified FaoxomJS consumes all ${names.length} canonical Renderer source bodies exactly.`);

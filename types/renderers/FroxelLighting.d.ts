@@ -44,4 +44,4 @@ export class FroxelLighting {
     readPixels(zassa: any): Promise<Uint8Array<ArrayBuffer>>;
     dispose(): this;
 }
-import { Matrix4 } from "faoxomjs";
+import { Matrix4 } from "../runtime/index.js";

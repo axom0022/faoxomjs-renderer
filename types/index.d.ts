@@ -1,16 +1,14 @@
-export * from "faoxomjs";
-export * from "./renderers/index.js";
-export * from "./integrations/index.js";
-export { CascadedShadowMap } from "./renderers/CascadedShadowMap.js";
-export { IBLShadowProbe, IBLShadowSystem } from "./renderers/IBLShadowSystem.js";
-export { OutlineRenderer } from "./renderers/OutlineRenderer.js";
-export { ShaderChunk, resolveShaderIncludes } from "./renderers/ShaderChunk.js";
-export { WebGLRenderTarget } from "./renderers/WebGLRenderTarget.js";
+export { FaoxomRenderer, RendererPluginRegistry, defineRendererPlugin } from "./renderers/FaoxomRenderer.js";
 export { WebGLRenderer } from "./renderers/WebGLRenderer.js";
-export { WebGPURenderer } from "./renderers/WebGPURenderer.js";
-export { AdaptiveRendererRuntime, installAdaptiveRendererRuntime } from "./renderers/AdaptiveRendererRuntime.js";
-export { DirtyFrameScheduler, installDirtyFrameScheduler } from "./renderers/DirtyFrameScheduler.js";
-export { PerceptualAccessibilityFilter, perceptualmatrices } from "./renderers/PerceptualAccessibilityFilter.js";
-export { SafeGPUResourceRegistry } from "./renderers/SafeGPUResourceRegistry.js";
-export { StaticMegaBuffer } from "./renderers/StaticMegaBuffer.js";
-export { WorldSubmissionExecutor } from "./renderers/WorldSubmissionExecutor.js";
+export { WebGLRenderTarget } from "./renderers/WebGLRenderTarget.js";
+export { ShaderChunk, resolveShaderIncludes } from "./renderers/ShaderChunk.js";
+export {
+  ACESFilmicToneMapping, AdditiveBlending, BackSide, BasicMaterial, Bone,
+  BoxGeometry, Camera, Color, CubeTexture, DepthTexture, DirectionalLight,
+  DoubleSide, FrontSide, Group, InstancedMesh, Light, Line,
+  LineBasicMaterial, LineLoop, LineMaterial, LineSegments, LOD, Material,
+  Matrix3, Matrix4, Mesh, MultiplyBlending, NormalBlending, Object3D,
+  OrthographicCamera, PerspectiveCamera, Points, PointsMaterial, Quaternion,
+  Raycaster, ReinhardToneMapping, Scene, ShaderMaterial, Sprite, SRGBColorSpace,
+  SubtractiveBlending, Texture, Vector2, Vector3, Vector4
+} from "./runtime/index.js";

@@ -7,5 +7,5 @@ export class SunBeam extends DirectionalLight {
     aim(zauaa: any, zauab: any): this;
     enableCascades(zauaa: any, zauab: any): CascadedShadowMap;
 }
-import { DirectionalLight } from "faoxomjs";
+import { DirectionalLight } from "../runtime/index.js";
 import { CascadedShadowMap } from "./CascadedShadowMap.js";

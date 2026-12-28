@@ -7,4 +7,4 @@ export class CascadedShadowMap {
     cameras: OrthographicCamera[];
     update(zasia: any): void;
 }
-import { OrthographicCamera } from "faoxomjs";
+import { OrthographicCamera } from "../runtime/index.js";

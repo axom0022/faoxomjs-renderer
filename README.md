@@ -1,46 +1,59 @@
 # FaoxomJS Renderer
 
-Broad WebGL and WebGPU rendering for FaoxomJS.
+A standalone, synchronous WebGL renderer with focused WebGPU and advanced-rendering entries. This repository is the canonical source for the renderer embedded in FaoxomJS.
 
 ## Install
 
 ```sh
-npm install faoxomjs-renderer faoxomjs
+npm install faoxomjs-renderer
 ```
 
-FaoxomJS Renderer 14 requires `faoxomjs ^12.8.0`.
+FaoxomJS is not a runtime dependency. Renderer 15 packages the rendering primitives it needs and can be used independently.
 
-## Canonical API
-
-The package root is the comprehensive engine, renderer, and integration namespace:
+## Renderer-focused root
 
 ```js
-import * as FaoxomJSRenderer from "faoxomjs-renderer";
+import {
+  WebGLRenderer,
+  Scene,
+  PerspectiveCamera,
+  Mesh,
+  BoxGeometry,
+  BasicMaterial
+} from "faoxomjs-renderer";
 
-const renderer = new FaoxomJSRenderer.WebGLRenderer();
-const scene = new FaoxomJSRenderer.Scene();
-const camera = new FaoxomJSRenderer.PerspectiveCamera(60, 1, 0.1, 1000);
+const renderer = new WebGLRenderer();
+const scene = new Scene();
+const camera = new PerspectiveCamera(60, 1, 0.1, 1000);
+scene.add(new Mesh(new BoxGeometry(), new BasicMaterial()));
 renderer.render(scene, camera);
 ```
 
-Named imports are also supported:
+Namespace usage remains supported:
 
 ```js
-import { WebGPURenderer, Vector3, EffectComposer } from "faoxomjs-renderer";
+import * as FaoxomJSRenderer from "faoxomjs-renderer";
 ```
 
-The optimized package output shares chunks between its root and focused entries. Browser-aware export conditions expose source ESM so bundlers can remove unused focused modules.
+The normal root is intentionally limited to synchronous WebGL rendering, scene primitives, cameras, renderable objects, basic materials, textures and renderer math. Physics, modeling, audio and other engine systems belong to `faoxomjs`.
 
-## Focused entries
+## WebGPU
 
-Direct renderer modules remain available for focused imports:
+Like other modern rendering libraries, WebGPU has a focused entry and does not increase synchronous WebGL root startup time:
 
 ```js
-import { WebGLRenderer } from "faoxomjs-renderer/WebGLRenderer";
+import { WebGPURenderer } from "faoxomjs-renderer/webgpu";
+```
+
+## Postprocessing and direct entries
+
+```js
+import { EffectComposer } from "faoxomjs-renderer/postprocessing";
 import { SafeGPUResourceRegistry } from "faoxomjs-renderer/SafeGPUResourceRegistry";
+import { NeuralRadianceCache } from "faoxomjs-renderer/NeuralRadianceCache";
 ```
 
-Additional maintained entries:
+Maintained integration entries include:
 
 ```js
 import * as Integrations from "faoxomjs-renderer/integrations";
@@ -49,21 +62,34 @@ import { RendererAssetPipeline } from "faoxomjs-renderer/assets";
 import * as RuntimeQuality from "faoxomjs-renderer/quality";
 ```
 
-`faoxomjs-renderer/legacy`, `/facade`, and `/full` were removed in v14. Use the canonical package root instead.
+## Relationship with FaoxomJS
 
-## Constructor identity
+- `faoxomjs-renderer` owns the canonical renderer implementation.
+- `faoxomjs` consumes the exact certified renderer implementation bodies.
+- FaoxomJS adds engine systems such as physics, modeling, animation, audio, world runtime and tooling.
+- Renderer releases can therefore be optimized and certified independently before adoption by the engine.
 
-The optimized module graph preserves identity between root and direct renderer exports. Engine constructors exported by this package are the same constructors exported by the peer `faoxomjs` package.
-
-## Development
+## Performance certification
 
 ```sh
 npm ci
-npm run build:optimized
 npm test
 ```
 
-The certification suite checks declarations, the engine mirror, advanced renderer behavior, broad-root parity, constructor identity, focused bundle size, and package contents.
+The permanent release suite compares equivalent package-root imports in fresh alternating Node processes. Renderer must beat the pinned Three.js baseline for observed minimum, median and maximum cold-import time. It also verifies standalone installation, focused root behavior, TypeScript declarations, advanced rendering behavior and the FaoxomJS source consumer.
+
+Timings are local headless startup measurements, not GPU frame-rate or physical-device claims.
+
+## Breaking migration from v14
+
+Renderer 14 accidentally made the renderer root an engine-wide namespace. Renderer 15 removes engine-only exports from this package. Import those capabilities from FaoxomJS instead:
+
+```js
+import { PhysicsWorld } from "faoxomjs/physics";
+import { ModifierStack } from "faoxomjs/modeling";
+```
+
+WebGPU and postprocessing now use their focused entries shown above. The removed `/legacy`, `/facade` and `/full` entries remain unavailable.
 
 ## License
 

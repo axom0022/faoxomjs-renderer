@@ -48,4 +48,4 @@ export class AtmosphereRenderer {
     readPixels(zasfa: any): Promise<Uint8Array<ArrayBuffer>>;
     dispose(): this;
 }
-import { Vector3 } from "faoxomjs";
+import { Vector3 } from "../runtime/index.js";

@@ -1,5 +1,32 @@
 # Changelog
 
+## v15.0.0
+
+Renderer 15 corrects the package boundary: `faoxomjs-renderer` is now the standalone canonical renderer, while `faoxomjs` remains the complete engine and consumes the certified renderer implementation.
+
+### Breaking changes
+
+- Replaced the 1,244-export engine-inclusive root with a 52-export renderer-focused root.
+- Removed the runtime and peer dependency on `faoxomjs`; the published renderer is independently installable.
+- Moved WebGPU to `faoxomjs-renderer/webgpu`, matching the focused WebGPU entry model used by modern renderer packages.
+- Moved postprocessing composition to `faoxomjs-renderer/postprocessing`.
+- Engine-only physics, modeling, audio, animation, world-runtime and tooling exports now belong exclusively to `faoxomjs`.
+
+### Performance
+
+- Added a self-contained, minified synchronous WebGL root with no engine import or chunk-loader overhead.
+- Added permanent paired cold-import certification against Three.js 0.188.0 using fresh alternating Node processes.
+- The release gate requires Renderer to beat Three.js for observed minimum, median and maximum package-root cold-import time.
+- Preserved small focused entries; the packed `SafeGPUResourceRegistry` smoke bundle remains below 2 kB gzip.
+
+### Architecture and compatibility
+
+- Designated this repository as the canonical renderer implementation source.
+- Added permanent validation that FaoxomJS consumes all 196 renderer implementation bodies exactly.
+- Preserved synchronous `WebGLRenderer`, direct renderer modules, integrations, React, assets and quality entries.
+- Preserved root/direct `WebGLRenderer` constructor identity.
+- Added standalone runtime declaration files so consumers do not need FaoxomJS merely for renderer types.
+
 ## v14.0.0
 
 FaoxomJS Renderer 14 restores the package root as the canonical comprehensive renderer API and optimizes the package as a shared module graph.

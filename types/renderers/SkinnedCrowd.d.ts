@@ -118,6 +118,6 @@ export class SkinnedCrowd {
     _requireAlive(): void;
     dispose(): this;
 }
-import { Vector3 } from "faoxomjs";
-import { Object3D } from "faoxomjs";
-import { Quaternion } from "faoxomjs";
+import { Vector3 } from "../runtime/index.js";
+import { Object3D } from "../runtime/index.js";
+import { Quaternion } from "../runtime/index.js";
